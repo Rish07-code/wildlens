@@ -1,0 +1,1127 @@
+[
+  {
+    "site": "B03",
+    "total_records": 8615,
+    "split": "Train"
+  },
+  {
+    "site": "B04",
+    "total_records": 8591,
+    "split": "Train"
+  },
+  {
+    "site": "B05",
+    "total_records": 7334,
+    "split": "Train"
+  },
+  {
+    "site": "B06",
+    "total_records": 11245,
+    "split": "Train"
+  },
+  {
+    "site": "B07",
+    "total_records": 21677,
+    "split": "Train"
+  },
+  {
+    "site": "B08",
+    "total_records": 7996,
+    "split": "Train"
+  },
+  {
+    "site": "B09",
+    "total_records": 16035,
+    "split": "Train"
+  },
+  {
+    "site": "B10",
+    "total_records": 10499,
+    "split": "Train"
+  },
+  {
+    "site": "B12",
+    "total_records": 9948,
+    "split": "Train"
+  },
+  {
+    "site": "B13",
+    "total_records": 13381,
+    "split": "Train"
+  },
+  {
+    "site": "C01",
+    "total_records": 18560,
+    "split": "Val"
+  },
+  {
+    "site": "C02",
+    "total_records": 10278,
+    "split": "Train"
+  },
+  {
+    "site": "C03",
+    "total_records": 16394,
+    "split": "Train"
+  },
+  {
+    "site": "C04",
+    "total_records": 29130,
+    "split": "Train"
+  },
+  {
+    "site": "C05",
+    "total_records": 21035,
+    "split": "Train"
+  },
+  {
+    "site": "C06",
+    "total_records": 10278,
+    "split": "Train"
+  },
+  {
+    "site": "C07",
+    "total_records": 17633,
+    "split": "Train"
+  },
+  {
+    "site": "C08",
+    "total_records": 13786,
+    "split": "Train"
+  },
+  {
+    "site": "C09",
+    "total_records": 12117,
+    "split": "Val"
+  },
+  {
+    "site": "C10",
+    "total_records": 10311,
+    "split": "Train"
+  },
+  {
+    "site": "C11",
+    "total_records": 14024,
+    "split": "Train"
+  },
+  {
+    "site": "C12",
+    "total_records": 15000,
+    "split": "Train"
+  },
+  {
+    "site": "C13",
+    "total_records": 17937,
+    "split": "Train"
+  },
+  {
+    "site": "D02",
+    "total_records": 12058,
+    "split": "Train"
+  },
+  {
+    "site": "D03",
+    "total_records": 13533,
+    "split": "Val"
+  },
+  {
+    "site": "D04",
+    "total_records": 11136,
+    "split": "Val"
+  },
+  {
+    "site": "D05",
+    "total_records": 10289,
+    "split": "Train"
+  },
+  {
+    "site": "D06",
+    "total_records": 17001,
+    "split": "Train"
+  },
+  {
+    "site": "D07",
+    "total_records": 17561,
+    "split": "Train"
+  },
+  {
+    "site": "D08",
+    "total_records": 23420,
+    "split": "Train"
+  },
+  {
+    "site": "D09",
+    "total_records": 13996,
+    "split": "Train"
+  },
+  {
+    "site": "D10",
+    "total_records": 30508,
+    "split": "Train"
+  },
+  {
+    "site": "D11",
+    "total_records": 19053,
+    "split": "Train"
+  },
+  {
+    "site": "D12",
+    "total_records": 12049,
+    "split": "Train"
+  },
+  {
+    "site": "D13",
+    "total_records": 18272,
+    "split": "Train"
+  },
+  {
+    "site": "E01",
+    "total_records": 12546,
+    "split": "Val"
+  },
+  {
+    "site": "E02",
+    "total_records": 14751,
+    "split": "Train"
+  },
+  {
+    "site": "E03",
+    "total_records": 19935,
+    "split": "Val"
+  },
+  {
+    "site": "E04",
+    "total_records": 14733,
+    "split": "Train"
+  },
+  {
+    "site": "E05",
+    "total_records": 20705,
+    "split": "Train"
+  },
+  {
+    "site": "E06",
+    "total_records": 12425,
+    "split": "Train"
+  },
+  {
+    "site": "E07",
+    "total_records": 6167,
+    "split": "Train"
+  },
+  {
+    "site": "E08",
+    "total_records": 11681,
+    "split": "Train"
+  },
+  {
+    "site": "E09",
+    "total_records": 16270,
+    "split": "Train"
+  },
+  {
+    "site": "E10",
+    "total_records": 27714,
+    "split": "Train"
+  },
+  {
+    "site": "E11",
+    "total_records": 29768,
+    "split": "Train"
+  },
+  {
+    "site": "E12",
+    "total_records": 10213,
+    "split": "Train"
+  },
+  {
+    "site": "E13",
+    "total_records": 19386,
+    "split": "Train"
+  },
+  {
+    "site": "F01",
+    "total_records": 5926,
+    "split": "Train"
+  },
+  {
+    "site": "F02",
+    "total_records": 10069,
+    "split": "Train"
+  },
+  {
+    "site": "F03",
+    "total_records": 14998,
+    "split": "Train"
+  },
+  {
+    "site": "F04",
+    "total_records": 18600,
+    "split": "Train"
+  },
+  {
+    "site": "F05",
+    "total_records": 15529,
+    "split": "Val"
+  },
+  {
+    "site": "F06",
+    "total_records": 11289,
+    "split": "Train"
+  },
+  {
+    "site": "F07",
+    "total_records": 2662,
+    "split": "Train"
+  },
+  {
+    "site": "F08",
+    "total_records": 14604,
+    "split": "Val"
+  },
+  {
+    "site": "F09",
+    "total_records": 13896,
+    "split": "Train"
+  },
+  {
+    "site": "F10",
+    "total_records": 13365,
+    "split": "Train"
+  },
+  {
+    "site": "F11",
+    "total_records": 10980,
+    "split": "Train"
+  },
+  {
+    "site": "F12",
+    "total_records": 7247,
+    "split": "Train"
+  },
+  {
+    "site": "F13",
+    "total_records": 4026,
+    "split": "Train"
+  },
+  {
+    "site": "G01",
+    "total_records": 4961,
+    "split": "Train"
+  },
+  {
+    "site": "G02",
+    "total_records": 18604,
+    "split": "Train"
+  },
+  {
+    "site": "G03",
+    "total_records": 9858,
+    "split": "Train"
+  },
+  {
+    "site": "G04",
+    "total_records": 12107,
+    "split": "Val"
+  },
+  {
+    "site": "G05",
+    "total_records": 9571,
+    "split": "Train"
+  },
+  {
+    "site": "G06",
+    "total_records": 9298,
+    "split": "Val"
+  },
+  {
+    "site": "G07",
+    "total_records": 20911,
+    "split": "Train"
+  },
+  {
+    "site": "G08",
+    "total_records": 9831,
+    "split": "Train"
+  },
+  {
+    "site": "G09",
+    "total_records": 10973,
+    "split": "Train"
+  },
+  {
+    "site": "G10",
+    "total_records": 13366,
+    "split": "Train"
+  },
+  {
+    "site": "G11",
+    "total_records": 9949,
+    "split": "Train"
+  },
+  {
+    "site": "G12",
+    "total_records": 13450,
+    "split": "Val"
+  },
+  {
+    "site": "G13",
+    "total_records": 3012,
+    "split": "Train"
+  },
+  {
+    "site": "H01",
+    "total_records": 8683,
+    "split": "Train"
+  },
+  {
+    "site": "H02",
+    "total_records": 21956,
+    "split": "Train"
+  },
+  {
+    "site": "H03",
+    "total_records": 16793,
+    "split": "Train"
+  },
+  {
+    "site": "H04",
+    "total_records": 9860,
+    "split": "Val"
+  },
+  {
+    "site": "H05",
+    "total_records": 19023,
+    "split": "Train"
+  },
+  {
+    "site": "H06",
+    "total_records": 12824,
+    "split": "Val"
+  },
+  {
+    "site": "H07",
+    "total_records": 24123,
+    "split": "Val"
+  },
+  {
+    "site": "H08",
+    "total_records": 17972,
+    "split": "Train"
+  },
+  {
+    "site": "H09",
+    "total_records": 15203,
+    "split": "Train"
+  },
+  {
+    "site": "H10",
+    "total_records": 13425,
+    "split": "Train"
+  },
+  {
+    "site": "H11",
+    "total_records": 7486,
+    "split": "Val"
+  },
+  {
+    "site": "H12",
+    "total_records": 12152,
+    "split": "Train"
+  },
+  {
+    "site": "H13",
+    "total_records": 9226,
+    "split": "Train"
+  },
+  {
+    "site": "I01",
+    "total_records": 4861,
+    "split": "Train"
+  },
+  {
+    "site": "I02",
+    "total_records": 7728,
+    "split": "Train"
+  },
+  {
+    "site": "I03",
+    "total_records": 20473,
+    "split": "Train"
+  },
+  {
+    "site": "I04",
+    "total_records": 10034,
+    "split": "Val"
+  },
+  {
+    "site": "I05",
+    "total_records": 16746,
+    "split": "Val"
+  },
+  {
+    "site": "I06",
+    "total_records": 10659,
+    "split": "Train"
+  },
+  {
+    "site": "I07",
+    "total_records": 10847,
+    "split": "Train"
+  },
+  {
+    "site": "I08",
+    "total_records": 9536,
+    "split": "Train"
+  },
+  {
+    "site": "I09",
+    "total_records": 7361,
+    "split": "Train"
+  },
+  {
+    "site": "I10",
+    "total_records": 9804,
+    "split": "Train"
+  },
+  {
+    "site": "I11",
+    "total_records": 12150,
+    "split": "Train"
+  },
+  {
+    "site": "I12",
+    "total_records": 21373,
+    "split": "Val"
+  },
+  {
+    "site": "I13",
+    "total_records": 14798,
+    "split": "Train"
+  },
+  {
+    "site": "J01",
+    "total_records": 1459,
+    "split": "Train"
+  },
+  {
+    "site": "J02",
+    "total_records": 6960,
+    "split": "Train"
+  },
+  {
+    "site": "J03",
+    "total_records": 12149,
+    "split": "Train"
+  },
+  {
+    "site": "J04",
+    "total_records": 9403,
+    "split": "Val"
+  },
+  {
+    "site": "J05",
+    "total_records": 11779,
+    "split": "Train"
+  },
+  {
+    "site": "J06",
+    "total_records": 7883,
+    "split": "Train"
+  },
+  {
+    "site": "J07",
+    "total_records": 19997,
+    "split": "Train"
+  },
+  {
+    "site": "J08",
+    "total_records": 9805,
+    "split": "Val"
+  },
+  {
+    "site": "J09",
+    "total_records": 18633,
+    "split": "Train"
+  },
+  {
+    "site": "J10",
+    "total_records": 5470,
+    "split": "Train"
+  },
+  {
+    "site": "J11",
+    "total_records": 3120,
+    "split": "Train"
+  },
+  {
+    "site": "J12",
+    "total_records": 10403,
+    "split": "Val"
+  },
+  {
+    "site": "J13",
+    "total_records": 14970,
+    "split": "Train"
+  },
+  {
+    "site": "K02",
+    "total_records": 1032,
+    "split": "Train"
+  },
+  {
+    "site": "K03",
+    "total_records": 11948,
+    "split": "Train"
+  },
+  {
+    "site": "K04",
+    "total_records": 7577,
+    "split": "Train"
+  },
+  {
+    "site": "K05",
+    "total_records": 12580,
+    "split": "Train"
+  },
+  {
+    "site": "K06",
+    "total_records": 9320,
+    "split": "Train"
+  },
+  {
+    "site": "K07",
+    "total_records": 11688,
+    "split": "Train"
+  },
+  {
+    "site": "K08",
+    "total_records": 11346,
+    "split": "Train"
+  },
+  {
+    "site": "K09",
+    "total_records": 10131,
+    "split": "Val"
+  },
+  {
+    "site": "K10",
+    "total_records": 9235,
+    "split": "Train"
+  },
+  {
+    "site": "K11",
+    "total_records": 14471,
+    "split": "Val"
+  },
+  {
+    "site": "K12",
+    "total_records": 32672,
+    "split": "Train"
+  },
+  {
+    "site": "K13",
+    "total_records": 13881,
+    "split": "Val"
+  },
+  {
+    "site": "L01",
+    "total_records": 1694,
+    "split": "Train"
+  },
+  {
+    "site": "L02",
+    "total_records": 5384,
+    "split": "Train"
+  },
+  {
+    "site": "L03",
+    "total_records": 9287,
+    "split": "Train"
+  },
+  {
+    "site": "L04",
+    "total_records": 8556,
+    "split": "Train"
+  },
+  {
+    "site": "L05",
+    "total_records": 21626,
+    "split": "Val"
+  },
+  {
+    "site": "L06",
+    "total_records": 9170,
+    "split": "Val"
+  },
+  {
+    "site": "L07",
+    "total_records": 14131,
+    "split": "Train"
+  },
+  {
+    "site": "L08",
+    "total_records": 11617,
+    "split": "Train"
+  },
+  {
+    "site": "L09",
+    "total_records": 10290,
+    "split": "Train"
+  },
+  {
+    "site": "L10",
+    "total_records": 11454,
+    "split": "Train"
+  },
+  {
+    "site": "L11",
+    "total_records": 10491,
+    "split": "Train"
+  },
+  {
+    "site": "L12",
+    "total_records": 9202,
+    "split": "Val"
+  },
+  {
+    "site": "L13",
+    "total_records": 15167,
+    "split": "Train"
+  },
+  {
+    "site": "M02",
+    "total_records": 4361,
+    "split": "Train"
+  },
+  {
+    "site": "M03",
+    "total_records": 8998,
+    "split": "Train"
+  },
+  {
+    "site": "M04",
+    "total_records": 10689,
+    "split": "Train"
+  },
+  {
+    "site": "M05",
+    "total_records": 10932,
+    "split": "Val"
+  },
+  {
+    "site": "M06",
+    "total_records": 22195,
+    "split": "Train"
+  },
+  {
+    "site": "M07",
+    "total_records": 25052,
+    "split": "Val"
+  },
+  {
+    "site": "M08",
+    "total_records": 12497,
+    "split": "Train"
+  },
+  {
+    "site": "M09",
+    "total_records": 19905,
+    "split": "Train"
+  },
+  {
+    "site": "M10",
+    "total_records": 15545,
+    "split": "Train"
+  },
+  {
+    "site": "M11",
+    "total_records": 16858,
+    "split": "Train"
+  },
+  {
+    "site": "M12",
+    "total_records": 12709,
+    "split": "Train"
+  },
+  {
+    "site": "M13",
+    "total_records": 27148,
+    "split": "Val"
+  },
+  {
+    "site": "N02",
+    "total_records": 1599,
+    "split": "Train"
+  },
+  {
+    "site": "N03",
+    "total_records": 474,
+    "split": "Train"
+  },
+  {
+    "site": "N04",
+    "total_records": 5920,
+    "split": "Train"
+  },
+  {
+    "site": "N05",
+    "total_records": 12135,
+    "split": "Train"
+  },
+  {
+    "site": "N06",
+    "total_records": 15296,
+    "split": "Val"
+  },
+  {
+    "site": "N07",
+    "total_records": 4068,
+    "split": "Train"
+  },
+  {
+    "site": "N08",
+    "total_records": 7034,
+    "split": "Val"
+  },
+  {
+    "site": "N09",
+    "total_records": 7794,
+    "split": "Train"
+  },
+  {
+    "site": "N10",
+    "total_records": 11345,
+    "split": "Val"
+  },
+  {
+    "site": "N11",
+    "total_records": 12071,
+    "split": "Train"
+  },
+  {
+    "site": "N12",
+    "total_records": 9330,
+    "split": "Train"
+  },
+  {
+    "site": "N13",
+    "total_records": 10918,
+    "split": "Train"
+  },
+  {
+    "site": "O03",
+    "total_records": 3085,
+    "split": "Val"
+  },
+  {
+    "site": "O04",
+    "total_records": 11586,
+    "split": "Val"
+  },
+  {
+    "site": "O05",
+    "total_records": 14880,
+    "split": "Train"
+  },
+  {
+    "site": "O06",
+    "total_records": 7081,
+    "split": "Train"
+  },
+  {
+    "site": "O07",
+    "total_records": 25038,
+    "split": "Train"
+  },
+  {
+    "site": "O08",
+    "total_records": 10186,
+    "split": "Train"
+  },
+  {
+    "site": "O09",
+    "total_records": 22960,
+    "split": "Train"
+  },
+  {
+    "site": "O10",
+    "total_records": 9291,
+    "split": "Train"
+  },
+  {
+    "site": "O11",
+    "total_records": 4365,
+    "split": "Train"
+  },
+  {
+    "site": "O12",
+    "total_records": 17806,
+    "split": "Train"
+  },
+  {
+    "site": "O13",
+    "total_records": 7995,
+    "split": "Train"
+  },
+  {
+    "site": "P03",
+    "total_records": 6486,
+    "split": "Train"
+  },
+  {
+    "site": "P04",
+    "total_records": 6538,
+    "split": "Train"
+  },
+  {
+    "site": "P05",
+    "total_records": 8635,
+    "split": "Val"
+  },
+  {
+    "site": "P06",
+    "total_records": 13131,
+    "split": "Train"
+  },
+  {
+    "site": "P07",
+    "total_records": 7570,
+    "split": "Train"
+  },
+  {
+    "site": "P08",
+    "total_records": 2254,
+    "split": "Train"
+  },
+  {
+    "site": "P09",
+    "total_records": 6683,
+    "split": "Train"
+  },
+  {
+    "site": "P10",
+    "total_records": 14627,
+    "split": "Val"
+  },
+  {
+    "site": "P11",
+    "total_records": 5850,
+    "split": "Train"
+  },
+  {
+    "site": "P12",
+    "total_records": 9684,
+    "split": "Train"
+  },
+  {
+    "site": "P13",
+    "total_records": 13487,
+    "split": "Train"
+  },
+  {
+    "site": "Q04",
+    "total_records": 6374,
+    "split": "Train"
+  },
+  {
+    "site": "Q05",
+    "total_records": 16618,
+    "split": "Train"
+  },
+  {
+    "site": "Q06",
+    "total_records": 3491,
+    "split": "Val"
+  },
+  {
+    "site": "Q07",
+    "total_records": 6116,
+    "split": "Train"
+  },
+  {
+    "site": "Q08",
+    "total_records": 11169,
+    "split": "Train"
+  },
+  {
+    "site": "Q09",
+    "total_records": 7185,
+    "split": "Train"
+  },
+  {
+    "site": "Q10",
+    "total_records": 15621,
+    "split": "Train"
+  },
+  {
+    "site": "Q11",
+    "total_records": 19283,
+    "split": "Train"
+  },
+  {
+    "site": "Q12",
+    "total_records": 17620,
+    "split": "Train"
+  },
+  {
+    "site": "Q13",
+    "total_records": 10098,
+    "split": "Val"
+  },
+  {
+    "site": "R05",
+    "total_records": 2799,
+    "split": "Val"
+  },
+  {
+    "site": "R06",
+    "total_records": 4474,
+    "split": "Val"
+  },
+  {
+    "site": "R07",
+    "total_records": 5211,
+    "split": "Train"
+  },
+  {
+    "site": "R08",
+    "total_records": 21949,
+    "split": "Train"
+  },
+  {
+    "site": "R09",
+    "total_records": 16642,
+    "split": "Train"
+  },
+  {
+    "site": "R10",
+    "total_records": 9508,
+    "split": "Train"
+  },
+  {
+    "site": "R11",
+    "total_records": 5699,
+    "split": "Val"
+  },
+  {
+    "site": "R12",
+    "total_records": 13033,
+    "split": "Train"
+  },
+  {
+    "site": "R13",
+    "total_records": 9180,
+    "split": "Train"
+  },
+  {
+    "site": "S07",
+    "total_records": 1462,
+    "split": "Train"
+  },
+  {
+    "site": "S08",
+    "total_records": 18130,
+    "split": "Train"
+  },
+  {
+    "site": "S09",
+    "total_records": 9500,
+    "split": "Train"
+  },
+  {
+    "site": "S10",
+    "total_records": 18279,
+    "split": "Train"
+  },
+  {
+    "site": "S11",
+    "total_records": 12956,
+    "split": "Val"
+  },
+  {
+    "site": "S12",
+    "total_records": 6240,
+    "split": "Train"
+  },
+  {
+    "site": "S13",
+    "total_records": 10194,
+    "split": "Train"
+  },
+  {
+    "site": "T08",
+    "total_records": 3667,
+    "split": "Train"
+  },
+  {
+    "site": "T09",
+    "total_records": 5322,
+    "split": "Train"
+  },
+  {
+    "site": "T10",
+    "total_records": 10188,
+    "split": "Val"
+  },
+  {
+    "site": "T11",
+    "total_records": 14009,
+    "split": "Train"
+  },
+  {
+    "site": "T12",
+    "total_records": 9959,
+    "split": "Val"
+  },
+  {
+    "site": "T13",
+    "total_records": 19145,
+    "split": "Train"
+  },
+  {
+    "site": "U09",
+    "total_records": 5966,
+    "split": "Val"
+  },
+  {
+    "site": "U10",
+    "total_records": 8462,
+    "split": "Train"
+  },
+  {
+    "site": "U11",
+    "total_records": 5350,
+    "split": "Train"
+  },
+  {
+    "site": "U12",
+    "total_records": 6687,
+    "split": "Train"
+  },
+  {
+    "site": "U13",
+    "total_records": 9410,
+    "split": "Train"
+  },
+  {
+    "site": "V10",
+    "total_records": 5446,
+    "split": "Train"
+  },
+  {
+    "site": "V11",
+    "total_records": 325,
+    "split": "Train"
+  },
+  {
+    "site": "V12",
+    "total_records": 2094,
+    "split": "Train"
+  },
+  {
+    "site": "V13",
+    "total_records": 1992,
+    "split": "Train"
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "dataset_name": "Snapshot Serengeti",
+  "version": "2.1",
+  "geographic_scope": "Serengeti National Park, Tanzania",
+  "habitat": "Tropical and Subtropical Grasslands, Savannas, and Shrublands",
+  "seasons_covered": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11"
+  ],
+  "total_records": 2688077,
+  "empty_records": 1998455,
+  "empty_percentage": 74.35,
+  "fauna_records": 672516,
+  "total_camera_sites": 225,
+  "train_sites_s1_6": 179,
+  "val_sites_s1_6": 46,
+  "species_count": 58,
+  "seasons_distribution": {
+    "S1": 148728,
+    "S2": 207855,
+    "S3": 149536,
+    "S4": 204171,
+    "S5": 315236,
+    "S6": 174316,
+    "S7": 306167,
+    "S8": 362912,
+    "S9": 372537,
+    "S10": 255927,
+    "SER_S11": 190692
+  },
+  "behavior_totals": {
+    "standing": 293401,
+    "resting": 53498,
+    "moving": 275646,
+    "eating": 212798,
+    "interacting": 4076,
+    "young_present": 13102
+  }
+}

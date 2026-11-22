@@ -1,0 +1,61 @@
+image_filename,relative_path,category_type,sequence_id,image_rank,season,site,species_ground_truth,is_empty,width,height,format,mode,channels,file_size_bytes,is_corrupted
+SER_S1_B04_1_1_F1.jpg,data/research_camera_traps/SER_S1_B04_1_1_F1.jpg,Research Camera Trap (Burst Sequence),SER_S1#B04#1#1,1,S1,B04,Lion (Panthera leo),False,800,533,JPEG,RGB,3,131888,False
+SER_S1_B04_1_1_F2.jpg,data/research_camera_traps/SER_S1_B04_1_1_F2.jpg,Research Camera Trap (Burst Sequence),SER_S1#B04#1#1,2,S1,B04,Lion (Panthera leo),False,800,533,JPEG,RGB,3,129949,False
+SER_S1_B08_1_10_F1.jpg,data/research_camera_traps/SER_S1_B08_1_10_F1.jpg,Research Camera Trap (Burst Sequence),SER_S1#B08#1#10,1,S1,B08,Empty / Blank,True,800,533,JPEG,RGB,3,132414,False
+SER_S1_B08_1_10_F2.jpg,data/research_camera_traps/SER_S1_B08_1_10_F2.jpg,Research Camera Trap (Burst Sequence),SER_S1#B08#1#10,2,S1,B08,Empty / Blank,True,800,533,JPEG,RGB,3,119357,False
+SER_S1_C09_1_4_F1.jpg,data/research_camera_traps/SER_S1_C09_1_4_F1.jpg,Research Camera Trap (Burst Sequence),SER_S1#C09#1#4,1,S1,C09,Plains Zebra,False,800,533,JPEG,RGB,3,106853,False
+SER_S1_C09_1_4_F2.jpg,data/research_camera_traps/SER_S1_C09_1_4_F2.jpg,Research Camera Trap (Burst Sequence),SER_S1#C09#1#4,2,S1,C09,Plains Zebra,False,800,533,JPEG,RGB,3,105890,False
+SER_S2_C09_2_15_F1.jpg,data/research_camera_traps/SER_S2_C09_2_15_F1.jpg,Research Camera Trap (Burst Sequence),SER_S2#C09#2#15,1,S2,C09,Empty / Blank,True,800,533,JPEG,RGB,3,132492,False
+SER_S2_C09_2_15_F2.jpg,data/research_camera_traps/SER_S2_C09_2_15_F2.jpg,Research Camera Trap (Burst Sequence),SER_S2#C09#2#15,2,S2,C09,Empty / Blank,True,800,533,JPEG,RGB,3,127410,False
+SER_S2_D03_2_1_F1.jpg,data/research_camera_traps/SER_S2_D03_2_1_F1.jpg,Research Camera Trap (Burst Sequence),SER_S2#D03#2#1,1,S2,D03,Blue Wildebeest,False,800,533,JPEG,RGB,3,137828,False
+SER_S2_D03_2_1_F2.jpg,data/research_camera_traps/SER_S2_D03_2_1_F2.jpg,Research Camera Trap (Burst Sequence),SER_S2#D03#2#1,2,S2,D03,Blue Wildebeest,False,800,533,JPEG,RGB,3,136748,False
+SER_S2_E01_1_8_F1.jpg,data/research_camera_traps/SER_S2_E01_1_8_F1.jpg,Research Camera Trap (Burst Sequence),SER_S2#E01#1#8,1,S2,E01,African Elephant,False,800,533,JPEG,RGB,3,85101,False
+SER_S2_E01_1_8_F2.jpg,data/research_camera_traps/SER_S2_E01_1_8_F2.jpg,Research Camera Trap (Burst Sequence),SER_S2#E01#1#8,2,S2,E01,African Elephant,False,800,533,JPEG,RGB,3,85101,False
+SER_S3_B10_2_6_F1.jpg,data/research_camera_traps/SER_S3_B10_2_6_F1.jpg,Research Camera Trap (Burst Sequence),SER_S3#B10#2#6,1,S3,B10,Spotted Hyena,False,800,533,JPEG,RGB,3,143058,False
+SER_S3_B10_2_6_F2.jpg,data/research_camera_traps/SER_S3_B10_2_6_F2.jpg,Research Camera Trap (Burst Sequence),SER_S3#B10#2#6,2,S3,B10,Spotted Hyena,False,800,533,JPEG,RGB,3,141453,False
+SER_S3_D03_1_20_F1.jpg,data/research_camera_traps/SER_S3_D03_1_20_F1.jpg,Research Camera Trap (Burst Sequence),SER_S3#D03#1#20,1,S3,D03,Empty / Blank,True,800,533,JPEG,RGB,3,132425,False
+SER_S3_D03_1_20_F2.jpg,data/research_camera_traps/SER_S3_D03_1_20_F2.jpg,Research Camera Trap (Burst Sequence),SER_S3#D03#1#20,2,S3,D03,Empty / Blank,True,800,533,JPEG,RGB,3,119357,False
+SER_S3_F05_1_2_F1.jpg,data/research_camera_traps/SER_S3_F05_1_2_F1.jpg,Research Camera Trap (Burst Sequence),SER_S3#F05#1#2,1,S3,F05,Cheetah,False,800,533,JPEG,RGB,3,123175,False
+SER_S3_F05_1_2_F2.jpg,data/research_camera_traps/SER_S3_F05_1_2_F2.jpg,Research Camera Trap (Burst Sequence),SER_S3#F05#1#2,2,S3,F05,Cheetah,False,800,533,JPEG,RGB,3,122569,False
+SER_S4_C01_1_3_F1.jpg,data/research_camera_traps/SER_S4_C01_1_3_F1.jpg,Research Camera Trap (Burst Sequence),SER_S4#C01#1#3,1,S4,C01,African Buffalo,False,800,533,JPEG,RGB,3,148192,False
+SER_S4_C01_1_3_F2.jpg,data/research_camera_traps/SER_S4_C01_1_3_F2.jpg,Research Camera Trap (Burst Sequence),SER_S4#C01#1#3,2,S4,C01,African Buffalo,False,800,533,JPEG,RGB,3,146702,False
+SER_S4_E01_2_12_F1.jpg,data/research_camera_traps/SER_S4_E01_2_12_F1.jpg,Research Camera Trap (Burst Sequence),SER_S4#E01#2#12,1,S4,E01,Empty / Blank,True,800,533,JPEG,RGB,3,132483,False
+SER_S4_E01_2_12_F2.jpg,data/research_camera_traps/SER_S4_E01_2_12_F2.jpg,Research Camera Trap (Burst Sequence),SER_S4#E01#2#12,2,S4,E01,Empty / Blank,True,800,533,JPEG,RGB,3,127382,False
+SER_S4_E03_1_9_F1.jpg,data/research_camera_traps/SER_S4_E03_1_9_F1.jpg,Research Camera Trap (Burst Sequence),SER_S4#E03#1#9,1,S4,E03,Common Warthog,False,800,533,JPEG,RGB,3,168392,False
+SER_S4_E03_1_9_F2.jpg,data/research_camera_traps/SER_S4_E03_1_9_F2.jpg,Research Camera Trap (Burst Sequence),SER_S4#E03#1#9,2,S4,E03,Common Warthog,False,800,533,JPEG,RGB,3,167082,False
+SER_S5_D04_1_7_F1.jpg,data/research_camera_traps/SER_S5_D04_1_7_F1.jpg,Research Camera Trap (Burst Sequence),SER_S5#D04#1#7,1,S5,D04,Thomson's Gazelle,False,800,533,JPEG,RGB,3,103999,False
+SER_S5_D04_1_7_F2.jpg,data/research_camera_traps/SER_S5_D04_1_7_F2.jpg,Research Camera Trap (Burst Sequence),SER_S5#D04#1#7,2,S5,D04,Thomson's Gazelle,False,800,533,JPEG,RGB,3,103255,False
+SER_S5_G06_2_5_F1.jpg,data/research_camera_traps/SER_S5_G06_2_5_F1.jpg,Research Camera Trap (Burst Sequence),SER_S5#G06#2#5,1,S5,G06,Maasai Giraffe,False,800,533,JPEG,RGB,3,123054,False
+SER_S5_G06_2_5_F2.jpg,data/research_camera_traps/SER_S5_G06_2_5_F2.jpg,Research Camera Trap (Burst Sequence),SER_S5#G06#2#5,2,S5,G06,Maasai Giraffe,False,800,533,JPEG,RGB,3,121897,False
+SER_S6_B08_1_1_F1.jpg,data/research_camera_traps/SER_S6_B08_1_1_F1.jpg,Research Camera Trap (Burst Sequence),SER_S6#B08#1#1,1,S6,B08,African Leopard,False,800,533,JPEG,RGB,3,137137,False
+SER_S6_B08_1_1_F2.jpg,data/research_camera_traps/SER_S6_B08_1_1_F2.jpg,Research Camera Trap (Burst Sequence),SER_S6#B08#1#1,2,S6,B08,African Leopard,False,800,533,JPEG,RGB,3,135471,False
+SER_S6_C05_2_2_F1.jpg,data/research_camera_traps/SER_S6_C05_2_2_F1.jpg,Research Camera Trap (Burst Sequence),SER_S6#C05#2#2,1,S6,C05,Hippopotamus,False,800,533,JPEG,RGB,3,114769,False
+SER_S6_C05_2_2_F2.jpg,data/research_camera_traps/SER_S6_C05_2_2_F2.jpg,Research Camera Trap (Burst Sequence),SER_S6#C05#2#2,2,S6,C05,Hippopotamus,False,800,533,JPEG,RGB,3,114278,False
+SER_S7_E02_1_3_F1.jpg,data/research_camera_traps/SER_S7_E02_1_3_F1.jpg,Research Camera Trap (Burst Sequence),SER_S7#E02#1#3,1,S7,E02,Olive Baboon,False,800,533,JPEG,RGB,3,130075,False
+SER_S7_E02_1_3_F2.jpg,data/research_camera_traps/SER_S7_E02_1_3_F2.jpg,Research Camera Trap (Burst Sequence),SER_S7#E02#1#3,2,S7,E02,Olive Baboon,False,800,533,JPEG,RGB,3,129217,False
+SER_S8_F08_1_4_F1.jpg,data/research_camera_traps/SER_S8_F08_1_4_F1.jpg,Research Camera Trap (Burst Sequence),SER_S8#F08#1#4,1,S8,F08,Impala,False,800,533,JPEG,RGB,3,127829,False
+SER_S8_F08_1_4_F2.jpg,data/research_camera_traps/SER_S8_F08_1_4_F2.jpg,Research Camera Trap (Burst Sequence),SER_S8#F08#1#4,2,S8,F08,Impala,False,800,533,JPEG,RGB,3,126421,False
+ct_buffalo_clearing.jpg,assets/images/camera_traps/ct_buffalo_clearing.jpg,Curated Camera Trap (Single Sighting),CT_CURATED_ct_buffalo_clearing,1,S1-S6,B04,African Buffalo,False,800,533,JPEG,RGB,3,147753,False
+ct_cheetah_kopje.jpg,assets/images/camera_traps/ct_cheetah_kopje.jpg,Curated Camera Trap (Single Sighting),CT_CURATED_ct_cheetah_kopje,1,S1-S6,B04,Cheetah,False,800,533,JPEG,RGB,3,122764,False
+ct_elephant_woodland.jpg,assets/images/camera_traps/ct_elephant_woodland.jpg,Curated Camera Trap (Single Sighting),CT_CURATED_ct_elephant_woodland,1,S1-S6,B04,African Elephant,False,800,533,JPEG,RGB,3,84674,False
+ct_empty_savanna_grass.jpg,assets/images/camera_traps/ct_empty_savanna_grass.jpg,Curated Camera Trap (Single Sighting),CT_CURATED_ct_empty_savanna_grass,1,S1-S6,B04,Empty / Blank,True,1280,737,JPEG,RGB,3,314183,False
+ct_empty_wind_grass.jpg,assets/images/camera_traps/ct_empty_wind_grass.jpg,Curated Camera Trap (Single Sighting),CT_CURATED_ct_empty_wind_grass,1,S1-S6,B04,Empty / Blank,True,800,533,JPEG,RGB,3,131980,False
+ct_hyena_night.jpg,assets/images/camera_traps/ct_hyena_night.jpg,Curated Camera Trap (Single Sighting),CT_CURATED_ct_hyena_night,1,S1-S6,B04,Spotted Hyena,False,800,533,JPEG,RGB,3,142641,False
+ct_lion_savanna.jpg,assets/images/camera_traps/ct_lion_savanna.jpg,Curated Camera Trap (Single Sighting),CT_CURATED_ct_lion_savanna,1,S1-S6,B04,Lion (Panthera leo),False,800,533,JPEG,RGB,3,131473,False
+ct_warthog_burrow.jpg,assets/images/camera_traps/ct_warthog_burrow.jpg,Curated Camera Trap (Single Sighting),CT_CURATED_ct_warthog_burrow,1,S1-S6,B04,Common Warthog,False,800,533,JPEG,RGB,3,167980,False
+ct_wildebeest_migration.jpg,assets/images/camera_traps/ct_wildebeest_migration.jpg,Curated Camera Trap (Single Sighting),CT_CURATED_ct_wildebeest_migration,1,S1-S6,B04,Blue Wildebeest,False,800,533,JPEG,RGB,3,137364,False
+ct_zebra_plains.jpg,assets/images/camera_traps/ct_zebra_plains.jpg,Curated Camera Trap (Single Sighting),CT_CURATED_ct_zebra_plains,1,S1-S6,B04,Plains Zebra,False,800,533,JPEG,RGB,3,106391,False
+baboon.jpg,assets/images/species/baboon.jpg,Authentic Field Reference Photograph,ASSET_baboon,1,Reference,Serengeti,Baboon,False,1280,1163,JPEG,RGB,3,418697,False
+buffalo.jpg,assets/images/species/buffalo.jpg,Authentic Field Reference Photograph,ASSET_buffalo,1,Reference,Serengeti,Buffalo,False,1280,853,JPEG,RGB,3,363850,False
+cheetah.jpg,assets/images/species/cheetah.jpg,Authentic Field Reference Photograph,ASSET_cheetah,1,Reference,Serengeti,Cheetah,False,1280,853,JPEG,RGB,3,248424,False
+elephant.jpg,assets/images/species/elephant.jpg,Authentic Field Reference Photograph,ASSET_elephant,1,Reference,Serengeti,Elephant,False,2592,3888,JPEG,RGB,3,4783815,False
+giraffe.jpg,assets/images/species/giraffe.jpg,Authentic Field Reference Photograph,ASSET_giraffe,1,Reference,Serengeti,Giraffe,False,1590,2011,JPEG,RGB,3,2318975,False
+hippopotamus.jpg,assets/images/species/hippopotamus.jpg,Authentic Field Reference Photograph,ASSET_hippopotamus,1,Reference,Serengeti,Hippopotamus,False,1280,853,JPEG,RGB,3,282076,False
+hyena.jpg,assets/images/species/hyena.jpg,Authentic Field Reference Photograph,ASSET_hyena,1,Reference,Serengeti,Hyena,False,1280,687,JPEG,RGB,3,270526,False
+impala.jpg,assets/images/species/impala.jpg,Authentic Field Reference Photograph,ASSET_impala,1,Reference,Serengeti,Impala,False,1280,853,JPEG,RGB,3,318144,False
+leopard.jpg,assets/images/species/leopard.jpg,Authentic Field Reference Photograph,ASSET_leopard,1,Reference,Serengeti,Leopard,False,1536,2048,JPEG,RGB,3,711868,False
+lion.jpg,assets/images/species/lion.jpg,Authentic Field Reference Photograph,ASSET_lion,1,Reference,Serengeti,Lion,False,1280,960,JPEG,RGB,3,314509,False
+thomsons_gazelle.jpg,assets/images/species/thomsons_gazelle.jpg,Authentic Field Reference Photograph,ASSET_thomsons_gazelle,1,Reference,Serengeti,Thomsons_gazelle,False,1280,853,JPEG,RGB,3,246424,False
+warthog.jpg,assets/images/species/warthog.jpg,Authentic Field Reference Photograph,ASSET_warthog,1,Reference,Serengeti,Warthog,False,1280,853,JPEG,RGB,3,416079,False
+wildebeest.jpg,assets/images/species/wildebeest.jpg,Authentic Field Reference Photograph,ASSET_wildebeest,1,Reference,Serengeti,Wildebeest,False,2151,1434,JPEG,RGB,3,2779643,False
+zebra.jpg,assets/images/species/zebra.jpg,Authentic Field Reference Photograph,ASSET_zebra,1,Reference,Serengeti,Zebra,False,4120,2747,JPEG,RGB,3,7157613,False

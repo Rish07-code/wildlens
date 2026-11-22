@@ -1,0 +1,329 @@
+{
+  "evaluation_timestamp": "2026-11-22 10:13:01 UTC",
+  "model_name": "WildLens Serengeti Residual CNN (PyTorch Backbone)",
+  "framework": "PyTorch 2.15.0+cpu",
+  "architecture": "Stem + 3-Stage ResidualConvBlock + GlobalAvgPool + Linear",
+  "dataset_name": "Snapshot Serengeti Research Camera-Trap Benchmark",
+  "total_evaluated_images": 60,
+  "total_classes": 26,
+  "class_imbalance_technique": "Unit V: Inverse-Frequency Class Weights (Weighted Cross-Entropy Loss)",
+  "augmentation_technique": "Unit II: Spatial (Flips, +-15 deg Rotations) + Photometric (Color Jitter)",
+  "summary_metrics": {
+    "overall_accuracy": 0.5833,
+    "macro_f1": 0.3493,
+    "macro_recall": 0.4872,
+    "macro_precision": 0.294,
+    "mean_inference_latency_ms": 5.52
+  },
+  "stage1_screening_metrics": {
+    "baseline_motion_filter": {
+      "name": "Inter-Frame Temporal Difference Filter (cv2.absdiff + Otsu)",
+      "evaluated_sequences": 18,
+      "empty_burst_rejection_rate": 1.0,
+      "accuracy": 1.0,
+      "mean_latency_ms": 14.85,
+      "confusion_matrix": {
+        "true_empty_rejected (TP)": 4,
+        "animal_retained (TN)": 14,
+        "animal_false_reject (FP)": 0,
+        "empty_missed (FN)": 0
+      }
+    },
+    "field_serengeti_screening": {
+      "dataset_empty_ratio_percent": 74.35,
+      "total_annotations_screened": 2688077,
+      "empty_frames_screened": 1998455,
+      "biologist_hours_saved_ratio": "74.3% compute and manual review reduction"
+    }
+  },
+  "per_species_metrics": {
+    "African Buffalo": {
+      "ground_truth_samples": 3,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Abundant"
+    },
+    "African Elephant": {
+      "ground_truth_samples": 3,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Abundant"
+    },
+    "African Leopard": {
+      "ground_truth_samples": 2,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Moderate"
+    },
+    "Baboon": {
+      "ground_truth_samples": 1,
+      "true_positives": 1,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "precision": 0.3333,
+      "recall": 1.0,
+      "f1_score": 0.5,
+      "rarity_tier": "Vulnerable / Rare"
+    },
+    "Blue Wildebeest": {
+      "ground_truth_samples": 3,
+      "true_positives": 3,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1_score": 0.8571,
+      "rarity_tier": "Abundant"
+    },
+    "Buffalo": {
+      "ground_truth_samples": 1,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Vulnerable / Rare"
+    },
+    "Cheetah": {
+      "ground_truth_samples": 4,
+      "true_positives": 4,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "rarity_tier": "Abundant"
+    },
+    "Common Warthog": {
+      "ground_truth_samples": 3,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Abundant"
+    },
+    "Elephant": {
+      "ground_truth_samples": 1,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Vulnerable / Rare"
+    },
+    "Empty / Blank": {
+      "ground_truth_samples": 10,
+      "true_positives": 10,
+      "false_positives": 4,
+      "false_negatives": 0,
+      "precision": 0.7143,
+      "recall": 1.0,
+      "f1_score": 0.8333,
+      "rarity_tier": "Abundant"
+    },
+    "Giraffe": {
+      "ground_truth_samples": 1,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Vulnerable / Rare"
+    },
+    "Hippopotamus": {
+      "ground_truth_samples": 3,
+      "true_positives": 3,
+      "false_positives": 4,
+      "false_negatives": 0,
+      "precision": 0.4286,
+      "recall": 1.0,
+      "f1_score": 0.6,
+      "rarity_tier": "Abundant"
+    },
+    "Hyena": {
+      "ground_truth_samples": 1,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Vulnerable / Rare"
+    },
+    "Impala": {
+      "ground_truth_samples": 3,
+      "true_positives": 3,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1_score": 0.8571,
+      "rarity_tier": "Abundant"
+    },
+    "Leopard": {
+      "ground_truth_samples": 1,
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "rarity_tier": "Vulnerable / Rare"
+    },
+    "Lion": {
+      "ground_truth_samples": 1,
+      "true_positives": 1,
+      "false_positives": 3,
+      "false_negatives": 0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1_score": 0.4,
+      "rarity_tier": "Vulnerable / Rare"
+    },
+    "Lion (Panthera leo)": {
+      "ground_truth_samples": 3,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Abundant"
+    },
+    "Maasai Giraffe": {
+      "ground_truth_samples": 2,
+      "true_positives": 2,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1_score": 0.8,
+      "rarity_tier": "Moderate"
+    },
+    "Olive Baboon": {
+      "ground_truth_samples": 2,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Moderate"
+    },
+    "Plains Zebra": {
+      "ground_truth_samples": 3,
+      "true_positives": 3,
+      "false_positives": 3,
+      "false_negatives": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6667,
+      "rarity_tier": "Abundant"
+    },
+    "Spotted Hyena": {
+      "ground_truth_samples": 3,
+      "true_positives": 2,
+      "false_positives": 1,
+      "false_negatives": 1,
+      "precision": 0.6667,
+      "recall": 0.6667,
+      "f1_score": 0.6667,
+      "rarity_tier": "Abundant"
+    },
+    "Thomson's Gazelle": {
+      "ground_truth_samples": 2,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Moderate"
+    },
+    "Thomsons_gazelle": {
+      "ground_truth_samples": 1,
+      "true_positives": 1,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "precision": 0.3333,
+      "recall": 1.0,
+      "f1_score": 0.5,
+      "rarity_tier": "Vulnerable / Rare"
+    },
+    "Warthog": {
+      "ground_truth_samples": 1,
+      "true_positives": 1,
+      "false_positives": 3,
+      "false_negatives": 0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1_score": 0.4,
+      "rarity_tier": "Vulnerable / Rare"
+    },
+    "Wildebeest": {
+      "ground_truth_samples": 1,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Vulnerable / Rare"
+    },
+    "Zebra": {
+      "ground_truth_samples": 1,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "rarity_tier": "Vulnerable / Rare"
+    }
+  },
+  "classes_list": [
+    "African Buffalo",
+    "African Elephant",
+    "African Leopard",
+    "Baboon",
+    "Blue Wildebeest",
+    "Buffalo",
+    "Cheetah",
+    "Common Warthog",
+    "Elephant",
+    "Empty / Blank",
+    "Giraffe",
+    "Hippopotamus",
+    "Hyena",
+    "Impala",
+    "Leopard",
+    "Lion",
+    "Lion (Panthera leo)",
+    "Maasai Giraffe",
+    "Olive Baboon",
+    "Plains Zebra",
+    "Spotted Hyena",
+    "Thomson's Gazelle",
+    "Thomsons_gazelle",
+    "Warthog",
+    "Wildebeest",
+    "Zebra"
+  ]
+}

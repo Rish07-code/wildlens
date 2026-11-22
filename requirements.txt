@@ -1,0 +1,10 @@
+# WILDLENS - Wildlife Census & Conservation Intelligence Dependencies
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+streamlit>=1.38.0
+pandas>=2.2.0
+numpy>=1.26.0
+plotly>=5.22.0
+pillow>=10.4.0
+opencv-python-headless>=4.10.0.84
+requests>=2.31.0

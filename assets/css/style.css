@@ -1,0 +1,300 @@
+/* ==========================================================================
+   WILDLENS DESIGN SYSTEM — Scientific Wildlife Conservation Intelligence
+   Visual Palette: Deep Forest Green (#0A110D, #121A15), Muted Sage (#52B788),
+                   Warm Off-White (#F4F7F5), Natural Emerald (#2ECC71)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --bg-main: #0A110D;
+    --bg-card: #121A15;
+    --bg-card-hover: #17241C;
+    --bg-card-elevated: #1C2B22;
+    --border-subtle: rgba(82, 183, 136, 0.18);
+    --border-accent: rgba(46, 204, 113, 0.40);
+    --text-primary: #F4F7F5;
+    --text-secondary: #A3B8AC;
+    --text-muted: #6C8275;
+    --accent-emerald: #2ECC71;
+    --accent-sage: #52B788;
+    --accent-mint: #74C69D;
+    --accent-gold: #E9C46A;
+    --accent-coral: #E76F51;
+    --accent-crimson: #E63946;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+}
+
+/* Base App overrides */
+html, body, [data-testid="stAppViewContainer"] {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-color: var(--bg-main) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Streamlit Header & Toolbar */
+header[data-testid="stHeader"] {
+    background: transparent !important;
+    height: 2.5rem !important;
+}
+
+/* Container Spacing & Layout - Eliminates excessive horizontal margins */
+.block-container {
+    padding-top: 1.2rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 2.5rem !important;
+    padding-right: 2.5rem !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+/* Sidebar Styling - Consistent Width & Spacing */
+[data-testid="stSidebar"] {
+    min-width: 290px !important;
+    max-width: 320px !important;
+    background-color: #0E1612 !important;
+    border-right: 1px solid var(--border-subtle) !important;
+    padding-top: 1rem !important;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: var(--border-subtle) !important;
+    margin: 0.8rem 0 !important;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+p, span, label {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+code {
+    font-family: 'JetBrains Mono', monospace !important;
+    background: rgba(82, 183, 136, 0.12) !important;
+    color: #74C69D !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    font-size: 0.84em !important;
+}
+
+/* Hero Banner - Professional, Subtle, Restrained */
+.wl-hero-banner {
+    background: linear-gradient(135deg, rgba(18, 36, 26, 0.95) 0%, rgba(10, 17, 13, 0.98) 100%);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.wl-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 0.4rem;
+}
+
+.wl-badge-emerald {
+    background: rgba(46, 204, 113, 0.15);
+    color: #4EBA6F;
+    border: 1px solid rgba(46, 204, 113, 0.35);
+}
+
+.wl-badge-serengeti {
+    background: rgba(233, 196, 106, 0.15);
+    color: #E9C46A;
+    border: 1px solid rgba(233, 196, 106, 0.35);
+}
+
+.wl-badge-live {
+    background: rgba(82, 183, 136, 0.18);
+    color: #74C69D;
+    border: 1px solid rgba(82, 183, 136, 0.40);
+}
+
+/* Unified Card Component */
+.wl-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wl-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-1px);
+}
+
+.wl-card-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.wl-card-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+}
+
+.wl-card-subtext {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+/* IUCN Red List Badges */
+.badge-iucn {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+.badge-iucn-cr { background: #D90429; color: #FFFFFF; } /* Critically Endangered */
+.badge-iucn-en { background: #E76F51; color: #FFFFFF; } /* Endangered */
+.badge-iucn-vu { background: #E9C46A; color: #101612; } /* Vulnerable */
+.badge-iucn-nt { background: #83C5BE; color: #0A1916; } /* Near Threatened */
+.badge-iucn-lc { background: #2A9D8F; color: #FFFFFF; } /* Least Concern */
+
+/* Standardized Native Metric Cards */
+[data-testid="stMetric"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 0.95rem 1.15rem !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 0.76rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted) !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--text-primary) !important;
+    font-weight: 800 !important;
+    font-size: 1.65rem !important;
+}
+
+/* Buttons */
+.stButton>button {
+    background: #15241C !important;
+    color: #F4F7F5 !important;
+    border: 1px solid rgba(82, 183, 136, 0.35) !important;
+    border-radius: var(--radius-sm) !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    padding: 0.5rem 1.1rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.stButton>button:hover {
+    background: #1C3326 !important;
+    border-color: var(--accent-emerald) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+button[kind="primary"] {
+    background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%) !important;
+    color: #0A140E !important;
+    border: none !important;
+    font-weight: 700 !important;
+}
+
+button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #38E07F 0%, #2ECC71 100%) !important;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px;
+    background-color: #0E1612;
+    padding: 5px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: var(--radius-sm);
+    padding: 7px 15px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.86rem;
+    border: none !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: var(--bg-card-elevated) !important;
+    color: var(--accent-emerald) !important;
+}
+
+/* Callouts / Scientific Disclaimers */
+.wl-callout-info {
+    background: rgba(18, 36, 26, 0.45);
+    border-left: 4px solid var(--accent-emerald);
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 0.8rem 0;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.wl-callout-warning {
+    background: rgba(233, 196, 106, 0.10);
+    border-left: 4px solid var(--accent-gold);
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 0.8rem 0;
+    color: #F8D98C;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+/* Species Image Card */
+.species-photo-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.species-photo-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+}
+
+.species-photo-caption {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}

@@ -1,0 +1,551 @@
+[
+  {
+    "species": "Empty / Blank",
+    "total_count": 1998455,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Blue Wildebeest",
+    "total_count": 197080,
+    "scientific_name": "Connochaetes taurinus",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Herbivore (Grazer)",
+    "activity_pattern": "Diurnal / Crepuscular"
+  },
+  {
+    "species": "Plains Zebra",
+    "total_count": 139214,
+    "scientific_name": "Equus quagga",
+    "iucn_code": "NT",
+    "iucn_status": "Near Threatened",
+    "trophic_level": "Herbivore (Grazer)",
+    "activity_pattern": "Diurnal"
+  },
+  {
+    "species": "Thomson's Gazelle",
+    "total_count": 116949,
+    "scientific_name": "Eudorcas thomsonii",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Small Herbivore",
+    "activity_pattern": "Diurnal"
+  },
+  {
+    "species": "African Buffalo",
+    "total_count": 24414,
+    "scientific_name": "Syncerus caffer",
+    "iucn_code": "NT",
+    "iucn_status": "Near Threatened",
+    "trophic_level": "Large Herbivore",
+    "activity_pattern": "Diurnal / Crepuscular"
+  },
+  {
+    "species": "African Elephant",
+    "total_count": 21658,
+    "scientific_name": "Loxodonta africana",
+    "iucn_code": "EN",
+    "iucn_status": "Endangered",
+    "trophic_level": "Megaherbivore",
+    "activity_pattern": "Diurnal / Crepuscular"
+  },
+  {
+    "species": "Hartebeest (Kongoni)",
+    "total_count": 20673,
+    "scientific_name": "Alcelaphus buselaphus",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Herbivore",
+    "activity_pattern": "Diurnal"
+  },
+  {
+    "species": "Human Presence",
+    "total_count": 17106,
+    "scientific_name": "Homo sapiens",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Anthropogenic",
+    "activity_pattern": "Anthropogenic"
+  },
+  {
+    "species": "Grant's Gazelle",
+    "total_count": 16910,
+    "scientific_name": "Nanger granti",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Small Herbivore",
+    "activity_pattern": "Diurnal"
+  },
+  {
+    "species": "Impala",
+    "total_count": 16849,
+    "scientific_name": "Aepyceros melampus",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Herbivore",
+    "activity_pattern": "Diurnal / Crepuscular"
+  },
+  {
+    "species": "Maasai Giraffe",
+    "total_count": 16569,
+    "scientific_name": "Giraffa camelopardalis tippelskirchi",
+    "iucn_code": "EN",
+    "iucn_status": "Endangered",
+    "trophic_level": "Large Browser",
+    "activity_pattern": "Diurnal"
+  },
+  {
+    "species": "Common Warthog",
+    "total_count": 14705,
+    "scientific_name": "Phacochoerus africanus",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Omnivore",
+    "activity_pattern": "Diurnal"
+  },
+  {
+    "species": "Spotted Hyena",
+    "total_count": 11723,
+    "scientific_name": "Crocuta crocuta",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Carnivore / Scavenger",
+    "activity_pattern": "Nocturnal"
+  },
+  {
+    "species": "Helmeted Guineafowl",
+    "total_count": 11221,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Other Bird",
+    "total_count": 11114,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Lion (Female)",
+    "total_count": 6380,
+    "scientific_name": "Panthera leo",
+    "iucn_code": "VU",
+    "iucn_status": "Vulnerable",
+    "trophic_level": "Apex Predator",
+    "activity_pattern": "Nocturnal / Crepuscular"
+  },
+  {
+    "species": "Common Eland",
+    "total_count": 5807,
+    "scientific_name": "Taurotragus oryx",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Large Herbivore",
+    "activity_pattern": "Diurnal / Crepuscular"
+  },
+  {
+    "species": "Hippopotamus",
+    "total_count": 5179,
+    "scientific_name": "Hippopotamus amphibius",
+    "iucn_code": "VU",
+    "iucn_status": "Vulnerable",
+    "trophic_level": "Semi-aquatic Herbivore",
+    "activity_pattern": "Nocturnal"
+  },
+  {
+    "species": "Bohor Reedbuck",
+    "total_count": 4769,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Topi",
+    "total_count": 4517,
+    "scientific_name": "Damaliscus lunatus jimela",
+    "iucn_code": "VU",
+    "iucn_status": "Vulnerable",
+    "trophic_level": "Herbivore",
+    "activity_pattern": "Diurnal"
+  },
+  {
+    "species": "Olive Baboon",
+    "total_count": 3028,
+    "scientific_name": "Papio anubis",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Omnivore",
+    "activity_pattern": "Diurnal"
+  },
+  {
+    "species": "Kirk's Dik-Dik",
+    "total_count": 2918,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Cheetah",
+    "total_count": 2630,
+    "scientific_name": "Acinonyx jubatus",
+    "iucn_code": "VU",
+    "iucn_status": "Vulnerable",
+    "trophic_level": "Carnivore",
+    "activity_pattern": "Diurnal"
+  },
+  {
+    "species": "Lion (Male)",
+    "total_count": 2047,
+    "scientific_name": "Panthera leo",
+    "iucn_code": "VU",
+    "iucn_status": "Vulnerable",
+    "trophic_level": "Apex Predator",
+    "activity_pattern": "Nocturnal / Crepuscular"
+  },
+  {
+    "species": "Secretary Bird",
+    "total_count": 1789,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Black-backed Jackal",
+    "total_count": 1443,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Kori Bustard",
+    "total_count": 1428,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Common Ostrich",
+    "total_count": 1387,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Serval",
+    "total_count": 1382,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "African Savanna Hare",
+    "total_count": 945,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Aardvark",
+    "total_count": 808,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Insect / Spider",
+    "total_count": 795,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Bat-eared Fox",
+    "total_count": 654,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Vervet Monkey",
+    "total_count": 633,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Banded Mongoose",
+    "total_count": 612,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Crested Porcupine",
+    "total_count": 605,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Defassa Waterbuck",
+    "total_count": 577,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Aardwolf",
+    "total_count": 456,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "African Leopard",
+    "total_count": 410,
+    "scientific_name": "Panthera pardus pardus",
+    "iucn_code": "VU",
+    "iucn_status": "Vulnerable",
+    "trophic_level": "Apex Predator",
+    "activity_pattern": "Nocturnal"
+  },
+  {
+    "species": "Bushbuck",
+    "total_count": 405,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Savanna Fire Trigger",
+    "total_count": 398,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Striped Hyena",
+    "total_count": 265,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Reptile",
+    "total_count": 156,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Caracal",
+    "total_count": 126,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "White-backed Vulture",
+    "total_count": 115,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Rodents",
+    "total_count": 103,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "African Wildcat",
+    "total_count": 103,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Common Duiker",
+    "total_count": 100,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Honey Badger",
+    "total_count": 96,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "African Civet",
+    "total_count": 78,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Common Genet",
+    "total_count": 75,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Black Rhinoceros",
+    "total_count": 71,
+    "scientific_name": "Diceros bicornis",
+    "iucn_code": "CR",
+    "iucn_status": "Critically Endangered",
+    "trophic_level": "Megaherbivore",
+    "activity_pattern": "Nocturnal / Crepuscular"
+  },
+  {
+    "species": "Zorilla (Striped Polecat)",
+    "total_count": 45,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Domestic Cattle (Incursion)",
+    "total_count": 39,
+    "scientific_name": "Bos taurus",
+    "iucn_code": "LC",
+    "iucn_status": "Domestic",
+    "trophic_level": "Livestock Incursion",
+    "activity_pattern": "Diurnal"
+  },
+  {
+    "species": "Lion (Cub)",
+    "total_count": 25,
+    "scientific_name": "Panthera leo",
+    "iucn_code": "VU",
+    "iucn_status": "Vulnerable",
+    "trophic_level": "Apex Predator",
+    "activity_pattern": "Nocturnal / Crepuscular"
+  },
+  {
+    "species": "Steenbok",
+    "total_count": 22,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Brown Hyena",
+    "total_count": 6,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Bat",
+    "total_count": 5,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  },
+  {
+    "species": "Ground Pangolin",
+    "total_count": 3,
+    "scientific_name": "Smutsia temminckii",
+    "iucn_code": "VU",
+    "iucn_status": "Vulnerable",
+    "trophic_level": "Myrmecophage",
+    "activity_pattern": "Strictly Nocturnal"
+  },
+  {
+    "species": "African Wild Dog",
+    "total_count": 1,
+    "scientific_name": "Lycaon pictus",
+    "iucn_code": "EN",
+    "iucn_status": "Endangered",
+    "trophic_level": "Pack Carnivore",
+    "activity_pattern": "Crepuscular"
+  },
+  {
+    "species": "Lesser Kudu",
+    "total_count": 1,
+    "scientific_name": "N/A",
+    "iucn_code": "LC",
+    "iucn_status": "Least Concern",
+    "trophic_level": "Fauna",
+    "activity_pattern": "Cathemeral"
+  }
+]
