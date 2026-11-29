@@ -59,6 +59,25 @@ def audit_image_file(file_path: Path):
     }
 
 
+# Reference Photograph Canonical Taxonomy Mapping
+REFERENCE_STEM_MAP = {
+    "baboon": "Olive Baboon",
+    "buffalo": "African Buffalo",
+    "cheetah": "Cheetah",
+    "elephant": "African Elephant",
+    "giraffe": "Maasai Giraffe",
+    "hippopotamus": "Hippopotamus",
+    "hyena": "Spotted Hyena",
+    "impala": "Impala",
+    "leopard": "African Leopard",
+    "lion": "Lion (Panthera leo)",
+    "thomsons_gazelle": "Thomson's Gazelle",
+    "warthog": "Common Warthog",
+    "wildebeest": "Blue Wildebeest",
+    "zebra": "Plains Zebra",
+}
+
+
 def parse_metadata_from_filename(filename: str):
     """Extracts sequence ID, rank, site, season, species from filename."""
     name = Path(filename).stem
@@ -72,6 +91,7 @@ def parse_metadata_from_filename(filename: str):
         rank_part = parts[5] # F1 or F2
         rank = int(rank_part.replace("F", ""))
         sequence_id = f"SER_{season}#{site}#{roll}#{capture}"
+        provenance = "camera_trap_burst"
         
         # Mapping to species ground truth
         from data.loaders.build_research_sequences import SEQUENCE_SPECS
@@ -88,6 +108,7 @@ def parse_metadata_from_filename(filename: str):
         season = "S1-S6"
         site = "B04"
         rank = 1
+        provenance = "camera_trap_curated"
         if "lion" in name:
             species, is_empty = "Lion (Panthera leo)", False
         elif "zebra" in name:
@@ -113,7 +134,10 @@ def parse_metadata_from_filename(filename: str):
         season = "Reference"
         site = "Serengeti"
         rank = 1
-        species = name.capitalize()
+        provenance = "reference_asset"
+        # Map reference asset stem to canonical registry name
+        norm_key = name.lower().strip()
+        species = REFERENCE_STEM_MAP.get(norm_key, name.replace("_", " ").title())
         is_empty = False
         
     return {
@@ -122,7 +146,8 @@ def parse_metadata_from_filename(filename: str):
         "season": season,
         "site": site,
         "species_ground_truth": species,
-        "is_empty": is_empty
+        "is_empty": is_empty,
+        "data_provenance": provenance
     }
 
 

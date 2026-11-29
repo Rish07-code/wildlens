@@ -58,23 +58,41 @@ class ModularSpeciesClassifier(BaseSpeciesClassifier):
         self.classes = []
         self.class_to_idx = {}
         self.is_loaded = False
+        self.model_backend = "Modular Classifier"
         self.load_model(weights_path)
 
     def load_model(self, weights_path: Optional[str] = None) -> bool:
         if weights_path and os.path.exists(weights_path):
             try:
-                from core.model_trainer import WildLensCNN
+                from core.model_trainer import WildLensCNN, WildLensSEResNet
                 checkpoint = torch.load(weights_path, map_location=torch.device("cpu"))
                 self.classes = checkpoint.get("classes", [])
                 self.class_to_idx = checkpoint.get("class_to_idx", {})
-                
-                self.model = WildLensCNN(num_classes=len(self.classes))
-                self.model.load_state_dict(checkpoint["model_state_dict"])
+                state_dict = checkpoint.get("model_state_dict", {})
+                arch = checkpoint.get("architecture", "")
+
+                # Detect architecture: WildLensSEResNet vs legacy WildLensCNN
+                if arch == "WildLensSEResNet" or any(k.startswith("stem_a") for k in state_dict.keys()):
+                    self.model = WildLensSEResNet(num_classes=len(self.classes))
+                    self.model_backend = "PyTorch WildLensSEResNet (Multi-Scale Stem + SE Residual Attention)"
+                else:
+                    self.model = WildLensCNN(num_classes=len(self.classes))
+                    self.model_backend = "PyTorch WildLensCNN (Residual Backbone + Class-Weighted)"
+
+                self.model.load_state_dict(state_dict)
                 self.model.eval()
                 self.weights_path = weights_path
                 self.is_loaded = True
                 return True
             except Exception as e:
+                # Automatic fallback: try loading original production checkpoint if candidate failed
+                fallback_path = os.path.join(os.getcwd(), "models", "backup_original", "wildlens_serengeti_model_original.pth")
+                if weights_path != fallback_path and os.path.exists(fallback_path):
+                    try:
+                        print(f"[Warning] Could not load candidate weights ({e}). Attempting fallback to original checkpoint.")
+                        return self.load_model(fallback_path)
+                    except Exception:
+                        pass
                 print(f"[Warning] Could not load PyTorch weights: {e}. Falling back to heuristic classifier.")
                 self.is_loaded = False
                 return False
@@ -129,7 +147,7 @@ class ModularSpeciesClassifier(BaseSpeciesClassifier):
                     confidence=round(top1_prob, 3),
                     top3_predictions=top3,
                     inference_time_ms=round(elapsed_ms, 2),
-                    model_backend="PyTorch WildLensCNN (Residual Backbone + Class-Weighted)"
+                    model_backend=getattr(self, "model_backend", "PyTorch WildLensSEResNet (Multi-Scale Stem + SE Residual Attention)")
                 )
             except Exception as e:
                 # In case of tensor error, gracefully proceed to fallback

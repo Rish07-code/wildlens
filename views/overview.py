@@ -97,7 +97,7 @@ def render_overview_view(df: pd.DataFrame):
         photo_path = SPECIES_IMG_DIR / photo_name
         with gal_cols[idx]:
             if photo_path.exists():
-                st.image(str(photo_path), use_container_width=True)
+                st.image(str(photo_path), width="stretch")
             st.markdown(
                 f"""
                 <div style="text-align: center; margin-top: -8px;">
@@ -135,7 +135,7 @@ def render_overview_view(df: pd.DataFrame):
         layout_map["yaxis"]["title"] = "Latitude (°S)"
         fig_map.update_layout(**layout_map)
         fig_map.update_traces(marker=dict(line=dict(width=1, color="#0A110D")))
-        st.plotly_chart(fig_map, use_container_width=True)
+        st.plotly_chart(fig_map, width="stretch")
 
     with col_dist:
         st.markdown("### 📊 Top Observed Wildlife Species")
@@ -163,14 +163,32 @@ def render_overview_view(df: pd.DataFrame):
             hole=0.55,
             color_discrete_sequence=get_plotly_layout()["colorway"]
         )
-        layout_pie = get_plotly_layout("Top Observed Species Share", height=370)
+        layout_pie = get_plotly_layout(None, height=430)
+        layout_pie["title"] = {
+            "text": "<b>Top Observed Wildlife Species Share</b>",
+            "font": {"family": "Plus Jakarta Sans, sans-serif", "size": 14, "color": THEME_COLORS["text_primary"]},
+            "x": 0.04,
+            "y": 0.98,
+            "xanchor": "left",
+            "yanchor": "top"
+        }
+        layout_pie["margin"] = {"l": 15, "r": 15, "t": 35, "b": 70}
+        layout_pie["legend"] = {
+            "orientation": "h",
+            "yanchor": "top",
+            "y": -0.10,
+            "xanchor": "center",
+            "x": 0.5,
+            "font": {"color": THEME_COLORS["text_secondary"], "size": 10.5}
+        }
         fig_pie.update_layout(**layout_pie)
         fig_pie.update_traces(
             textposition='inside',
             textinfo='percent',
-            marker=dict(line=dict(color='#121A15', width=1.5))
+            marker=dict(line=dict(color='#121A15', width=1.5)),
+            hoverinfo='label+value+percent'
         )
-        st.plotly_chart(fig_pie, use_container_width=True)
+        st.plotly_chart(fig_pie, width="stretch")
 
     # Lower Section: Dual Cards (Stage 1 Screening Savings + Priority Conservation Sightings)
     c_eff, c_sights = st.columns([1.1, 1.3])

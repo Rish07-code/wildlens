@@ -10,6 +10,7 @@ Dataset-First Architecture for Snapshot Serengeti Camera Traps:
 """
 import os
 import io
+import random
 import datetime
 from pathlib import Path
 from typing import Dict, Any, Optional, List
@@ -98,140 +99,186 @@ def render_image_analysis_view():
     # ==========================================
     st.markdown("### 📷 Serengeti Camera-Trap Research Gallery")
     
-    # Filter Controls
-    f_c1, f_c2, f_c3, f_c4 = st.columns([1.5, 1.2, 1.2, 1.0])
-    
-    with f_c1:
-        search_query = st.text_input(
-            "Search Gallery", 
-            placeholder="Search species, sequence ID, or site (e.g. Lion, B04, S1)...",
-            label_visibility="collapsed"
-        )
-    
-    with f_c2:
-        type_filter = st.selectbox(
-            "Category Filter",
-            options=["All Collections", "Burst Sequences (Reconyx)", "Curated Field Traps", "Field Reference Photography"],
-            label_visibility="collapsed"
-        )
-        
-    with f_c3:
-        status_filter = st.selectbox(
-            "Fauna / Empty Filter",
-            options=["All Captures", "Fauna Captures Only", "Empty / Blank Frames Only"],
-            label_visibility="collapsed"
-        )
-        
-    with f_c4:
-        random_clicked = st.button("🎲 Random Capture", use_container_width=True)
+    # Strictly genuine camera traps: exclude all reference assets from gallery and analysis
+    cam_inventory = inventory_df[inventory_df["data_provenance"] != "reference_asset"].copy()
 
-    # Filter the dataset
-    filtered_df = inventory_df.copy()
-    
-    if type_filter == "Burst Sequences (Reconyx)":
-        filtered_df = filtered_df[filtered_df["category_type"].str.contains("Burst", case=False, na=False)]
-    elif type_filter == "Curated Field Traps":
-        filtered_df = filtered_df[filtered_df["category_type"].str.contains("Curated", case=False, na=False)]
-    elif type_filter == "Field Reference Photography":
-        filtered_df = filtered_df[filtered_df["category_type"].str.contains("Reference", case=False, na=False)]
+    # Genuine station filter: display ONLY images belonging to the assigned camera station
+    station_images = cam_inventory[cam_inventory["site"] == stn_id].reset_index(drop=True)
 
-    if status_filter == "Fauna Captures Only":
-        filtered_df = filtered_df[filtered_df["is_empty"] == False]
-    elif status_filter == "Empty / Blank Frames Only":
-        filtered_df = filtered_df[filtered_df["is_empty"] == True]
-
-    if search_query:
-        q = search_query.lower()
-        filtered_df = filtered_df[
-            filtered_df["species_ground_truth"].str.lower().str.contains(q, na=False) |
-            filtered_df["sequence_id"].str.lower().str.contains(q, na=False) |
-            filtered_df["site"].str.lower().str.contains(q, na=False) |
-            filtered_df["season"].str.lower().str.contains(q, na=False)
-        ]
-
-    # Handle Random Selection
-    if random_clicked and not filtered_df.empty:
-        random_row = filtered_df.sample(1).iloc[0]
-        st.session_state["selected_gallery_image"] = random_row.to_dict()
-
-    # Pagination
-    items_per_page = 8
-    total_items = len(filtered_df)
-    total_pages = max(1, (total_items + items_per_page - 1) // items_per_page)
-    
-    if "gallery_page" not in st.session_state:
+    # Synchronize session state when assigned station changes or on initial load
+    if st.session_state.get("active_station_id") != stn_id:
+        st.session_state["active_station_id"] = stn_id
         st.session_state["gallery_page"] = 1
-        
-    # Ensure current page in valid bounds
-    if st.session_state["gallery_page"] > total_pages:
-        st.session_state["gallery_page"] = 1
+        if not station_images.empty:
+            st.session_state["selected_gallery_image"] = station_images.iloc[0].to_dict()
+        else:
+            st.session_state["selected_gallery_image"] = None
 
-    page = st.session_state["gallery_page"]
-    start_idx = (page - 1) * items_per_page
-    end_idx = min(start_idx + items_per_page, total_items)
-    page_df = filtered_df.iloc[start_idx:end_idx]
+    # Re-validate selected image against active station
+    current_sel = st.session_state.get("selected_gallery_image")
+    if current_sel and current_sel.get("site") != stn_id and current_sel.get("category_type") != "User Manual Upload":
+        if not station_images.empty:
+            st.session_state["selected_gallery_image"] = station_images.iloc[0].to_dict()
+        else:
+            st.session_state["selected_gallery_image"] = None
 
-    # Render Thumbnail Cards
-    if page_df.empty:
-        st.info("No camera-trap images match the selected filters.")
+    if st.session_state.get("selected_gallery_image") is None and not station_images.empty:
+        st.session_state["selected_gallery_image"] = station_images.iloc[0].to_dict()
+
+    # Current active capture for navigation tracking
+    active_data = st.session_state.get("selected_gallery_image")
+    current_fname = active_data.get("image_filename", "") if active_data else ""
+    matching_indices = station_images.index[station_images["image_filename"] == current_fname].tolist()
+    current_idx = matching_indices[0] if matching_indices else 0
+
+    if station_images.empty:
+        st.warning("No camera-trap images are available for this station.")
     else:
-        grid_cols = st.columns(4)
-        for idx, (_, row) in enumerate(page_df.iterrows()):
-            col = grid_cols[idx % 4]
-            with col:
-                img_path = row["relative_path"]
-                gt_species = row["species_ground_truth"]
-                is_empty = row["is_empty"]
-                seq_id = row["sequence_id"]
-                rank = row["image_rank"]
-                site = row["site"]
-                season = row["season"]
-                
-                badge_color = "#E9C46A" if is_empty else "#2ECC71"
-                status_txt = "EMPTY" if is_empty else gt_species
-                
-                st.markdown(
-                    f"""
-                    <div style="background: #111B15; border: 1px solid #1B2B22; border-radius: 8px; padding: 6px; margin-bottom: 8px;">
-                        <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #74C69D; margin-bottom: 4px;">
-                            <span><b>{site}</b> • {season}</span>
-                            <span>Rank {rank}</span>
+        # Gallery Sub-Filters within selected station
+        f_c1, f_c2, f_c3 = st.columns([1.6, 1.2, 1.2])
+        with f_c1:
+            search_query = st.text_input(
+                "Search Gallery",
+                placeholder=f"Search station {stn_id} (species, sequence ID)...",
+                label_visibility="collapsed"
+            )
+        with f_c2:
+            type_filter = st.selectbox(
+                "Category Filter",
+                options=["All Collections", "Burst Sequences (Reconyx)", "Curated Field Traps"],
+                label_visibility="collapsed"
+            )
+        with f_c3:
+            status_filter = st.selectbox(
+                "Fauna / Empty Filter",
+                options=["All Captures", "Fauna Captures Only", "Empty / Blank Frames Only"],
+                label_visibility="collapsed"
+            )
+
+        # Station Navigation Controls (operate strictly within active station)
+        nav_c1, nav_c2, nav_c3 = st.columns([1, 1, 1])
+        with nav_c1:
+            prev_clicked = st.button("⬅️ Previous Capture", width="stretch", help=f"Go to previous capture in station {stn_id}")
+        with nav_c2:
+            random_clicked = st.button("🎲 Random Capture", width="stretch", help=f"Select random capture in station {stn_id}")
+        with nav_c3:
+            next_clicked = st.button("Next Capture ➡️", width="stretch", help=f"Go to next capture in station {stn_id}")
+
+        n_station = len(station_images)
+        if random_clicked and n_station > 0:
+            if n_station > 1:
+                candidates = [i for i in range(n_station) if i != current_idx]
+                new_idx = random.choice(candidates)
+            else:
+                new_idx = 0
+            st.session_state["selected_gallery_image"] = station_images.iloc[new_idx].to_dict()
+            st.rerun()
+
+        if prev_clicked and n_station > 0:
+            new_idx = (current_idx - 1) % n_station
+            st.session_state["selected_gallery_image"] = station_images.iloc[new_idx].to_dict()
+            st.rerun()
+
+        if next_clicked and n_station > 0:
+            new_idx = (current_idx + 1) % n_station
+            st.session_state["selected_gallery_image"] = station_images.iloc[new_idx].to_dict()
+            st.rerun()
+
+        # Apply secondary filters to gallery cards
+        filtered_df = station_images.copy()
+        if type_filter == "Burst Sequences (Reconyx)":
+            filtered_df = filtered_df[filtered_df["category_type"].str.contains("Burst", case=False, na=False)]
+        elif type_filter == "Curated Field Traps":
+            filtered_df = filtered_df[filtered_df["category_type"].str.contains("Curated", case=False, na=False)]
+
+        if status_filter == "Fauna Captures Only":
+            filtered_df = filtered_df[filtered_df["is_empty"] == False]
+        elif status_filter == "Empty / Blank Frames Only":
+            filtered_df = filtered_df[filtered_df["is_empty"] == True]
+
+        if search_query:
+            q = search_query.lower()
+            filtered_df = filtered_df[
+                filtered_df["species_ground_truth"].str.lower().str.contains(q, na=False) |
+                filtered_df["sequence_id"].str.lower().str.contains(q, na=False) |
+                filtered_df["site"].str.lower().str.contains(q, na=False) |
+                filtered_df["season"].str.lower().str.contains(q, na=False)
+            ]
+
+        # Pagination for Station Thumbnail Grid
+        items_per_page = 8
+        total_items = len(filtered_df)
+        total_pages = max(1, (total_items + items_per_page - 1) // items_per_page)
+
+        if "gallery_page" not in st.session_state:
+            st.session_state["gallery_page"] = 1
+        if st.session_state["gallery_page"] > total_pages:
+            st.session_state["gallery_page"] = 1
+
+        page = st.session_state["gallery_page"]
+        start_idx = (page - 1) * items_per_page
+        end_idx = min(start_idx + items_per_page, total_items)
+        page_df = filtered_df.iloc[start_idx:end_idx]
+
+        if page_df.empty:
+            st.info(f"No captures at station {stn_id} match the sub-filters.")
+        else:
+            grid_cols = st.columns(4)
+            for idx, (_, row) in enumerate(page_df.iterrows()):
+                col = grid_cols[idx % 4]
+                with col:
+                    img_path = row["relative_path"]
+                    gt_species = row["species_ground_truth"]
+                    is_empty = row["is_empty"]
+                    seq_id = row["sequence_id"]
+                    rank = row["image_rank"]
+                    site = row["site"]
+                    season = row["season"]
+                    status_txt = "EMPTY" if is_empty else gt_species
+
+                    st.markdown(
+                        f"""
+                        <div style="background: #111B15; border: 1px solid #1B2B22; border-radius: 8px; padding: 6px; margin-bottom: 8px;">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #74C69D; margin-bottom: 4px;">
+                                <span><b>{site}</b> • {season}</span>
+                                <span>Rank {rank}</span>
+                            </div>
                         </div>
-                    </div>
-                    """,
+                        """,
+                        unsafe_allow_html=True
+                    )
+
+                    if os.path.exists(img_path):
+                        st.image(img_path, width="stretch")
+
+                    btn_label = f"🔬 {status_txt[:18]}"
+                    if st.button(btn_label, key=f"sel_card_{row['image_filename']}", width="stretch"):
+                        st.session_state["selected_gallery_image"] = row.to_dict()
+                        st.rerun()
+
+            p_c1, p_c2, p_c3 = st.columns([1, 2, 1])
+            with p_c1:
+                if st.button("⬅️ Previous Page", disabled=(page <= 1), width="stretch"):
+                    st.session_state["gallery_page"] = max(1, page - 1)
+                    st.rerun()
+            with p_c2:
+                st.markdown(
+                    f"<div style='text-align: center; padding-top: 0.5rem; font-size: 0.85rem; color: #A3B8AC;'>"
+                    f"Station <b>{stn_id}</b>: Page <b>{page}</b> of <b>{total_pages}</b> ({total_items} captures)</div>",
                     unsafe_allow_html=True
                 )
-                
-                if os.path.exists(img_path):
-                    st.image(img_path, use_container_width=True)
-                
-                btn_label = f"🔬 {status_txt[:18]}"
-                if st.button(btn_label, key=f"sel_card_{row['image_filename']}", use_container_width=True):
-                    st.session_state["selected_gallery_image"] = row.to_dict()
-
-        # Pagination Controls
-        p_c1, p_c2, p_c3 = st.columns([1, 2, 1])
-        with p_c1:
-            if st.button("⬅️ Previous", disabled=(page <= 1), use_container_width=True):
-                st.session_state["gallery_page"] = max(1, page - 1)
-                st.rerun()
-        with p_c2:
-            st.markdown(
-                f"<div style='text-align: center; padding-top: 0.5rem; font-size: 0.85rem; color: #A3B8AC;'>"
-                f"Page <b>{page}</b> of <b>{total_pages}</b> ({total_items} captures cataloged)</div>",
-                unsafe_allow_html=True
-            )
-        with p_c3:
-            if st.button("Next ➡️", disabled=(page >= total_pages), use_container_width=True):
-                st.session_state["gallery_page"] = min(total_pages, page + 1)
-                st.rerun()
+            with p_c3:
+                if st.button("Next Page ➡️", disabled=(page >= total_pages), width="stretch"):
+                    st.session_state["gallery_page"] = min(total_pages, page + 1)
+                    st.rerun()
 
     # ==========================================
     # SECTION 2: OPTIONAL MANUAL IMAGE UPLOAD
     # ==========================================
-    with st.expander("📤 Manual Image Upload (Field SD Card / Custom File)"):
+    with st.expander("Optional: Upload an External Camera-Trap Image"):
+        st.caption("Upload raw camera-trap frames (JPEG, PNG, WebP) directly from field SD cards for automated screening.")
         uploaded_file = st.file_uploader(
-            "Upload Camera Trap Frame (JPEG, PNG, WebP)",
+            "Select Camera-Trap Image",
             type=["jpg", "jpeg", "png", "webp"],
             help="Upload raw image from field camera SD card for dual-stage screening."
         )
@@ -255,14 +302,9 @@ def render_image_analysis_view():
     # SECTION 3: ACTIVE CAPTURE ANALYSIS WORKSPACE
     # ==========================================
     active_data = st.session_state.get("selected_gallery_image")
-    
-    # Default to first image in inventory if nothing selected yet
-    if active_data is None and not inventory_df.empty:
-        active_data = inventory_df.iloc[0].to_dict()
-        st.session_state["selected_gallery_image"] = active_data
 
-    if active_data is None:
-        st.info("Select any capture from the gallery above to run analysis.")
+    if active_data is None or (station_images.empty and active_data.get("category_type") != "User Manual Upload"):
+        st.info("No camera-trap images are available for this station.")
         return
 
     st.markdown("---")
@@ -329,13 +371,13 @@ def render_image_analysis_view():
             # Multi-frame burst viewer
             b_tab1, b_tab2, b_tab3 = st.tabs(["Frame 1 (t)", "Frame 2 (t+1)", "🔥 Motion Heatmap"])
             with b_tab1:
-                st.image(frame1_img, use_container_width=True, caption=f"Burst Frame 1 ({seq_id}_F1)")
+                st.image(frame1_img, width="stretch", caption=f"Burst Frame 1 ({seq_id}_F1)")
             with b_tab2:
-                st.image(frame2_img, use_container_width=True, caption=f"Burst Frame 2 ({seq_id}_F2)")
+                st.image(frame2_img, width="stretch", caption=f"Burst Frame 2 ({seq_id}_F2)")
             with b_tab3:
-                st.image(analysis_result["annotated_image"], use_container_width=True, caption="Temporal Motion Difference Overlay")
+                st.image(analysis_result["annotated_image"], width="stretch", caption="Temporal Motion Difference Overlay")
         else:
-            st.image(analysis_result["annotated_image"], use_container_width=True, caption=active_data.get("image_filename"))
+            st.image(analysis_result["annotated_image"], width="stretch", caption=active_data.get("image_filename"))
 
         # Metadata Card
         gt_label = active_data.get("species_ground_truth", "N/A")
@@ -462,7 +504,7 @@ def render_image_analysis_view():
             fig_top3.update_layout(**layout_top3)
             fig_top3.update_coloraxes(showscale=False)
             fig_top3.update_traces(textposition="outside", marker=dict(line=dict(color="#0A110D", width=1)))
-            st.plotly_chart(fig_top3, use_container_width=True)
+            st.plotly_chart(fig_top3, width="stretch")
 
         # GROUND TRUTH COMPARISON ALERT
         gt_species = active_data.get("species_ground_truth", "")
@@ -489,7 +531,7 @@ def render_image_analysis_view():
     act_col1, act_col2, act_col3 = st.columns([1.5, 1.2, 1.2])
     
     with act_col1:
-        if st.button("✅ Confirm Sighting & Log to Survey DB", type="primary", use_container_width=True):
+        if st.button("✅ Confirm Sighting & Log to Survey DB", type="primary", width="stretch"):
             confirmed_sp = "Empty / Blank" if analysis_result["is_empty"] else analysis_result["classifier_result"].top_species
             conf = 0.95 if analysis_result["is_empty"] else analysis_result["classifier_result"].confidence
             
@@ -531,5 +573,5 @@ def render_image_analysis_view():
             label_visibility="collapsed"
         )
     with act_col3:
-        if st.button("✏️ Apply Manual Relabel", use_container_width=True):
+        if st.button("✏️ Apply Manual Relabel", width="stretch"):
             st.info(f"Species re-classified to: {relabel_sp}. Ready to confirm.")

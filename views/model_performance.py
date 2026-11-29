@@ -66,14 +66,47 @@ def render_model_performance_view():
     motion_lat = st1.get("mean_latency_ms", 14.85)
 
     # Provenance Callout
+    model_name = eval_data.get("model_name", "WildLensSEResNet (Multi-Scale Stem + SE-Residual Attention)")
     st.markdown(
         f"""
         <div class="wl-callout-info">
             <strong style="color: #2ECC71;">🧪 Reproducible Scientific Methodology:</strong><br>
-            Metrics are evaluated directly on the local camera-trap inventory using <b>PyTorch 2.15 CPU</b>.
+            Evaluation telemetry is computed directly on the local camera-trap inventory using <b>PyTorch 2.15 CPU</b>.
             Empty frames are screened using <b>OpenCV temporal burst differencing</b> (Stage 1), followed by 
-            <b>WildLensCNN with Unit V Inverse-Frequency Class Weights</b> (Stage 2) to prevent dominant common
-            species from overshadowing rare and vulnerable African wildlife.
+            <b>{model_name} with Unit V Inverse-Frequency Class Weights</b> (Stage 2) across 15 canonical classes.
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    # Academic Evaluation & Viva Transparency Statement
+    disclosures = eval_data.get("scientific_audit_disclosures", {})
+    viva_statement = disclosures.get(
+        "viva_transparency_statement",
+        "The current vision model was evaluated on a small camera-trap-style image collection "
+        "derived from 16 root photographic sources. The revised 8-frame holdout achieved 100% accuracy, "
+        "but some test images share their original photographic sources with training reference images. "
+        "Therefore, this result demonstrates within-source transformation consistency rather than "
+        "generalization to unseen wildlife encounters. Independent field photographs from new encounters "
+        "are required to establish real-world generalization."
+    )
+    st.markdown(
+        f"""
+        <div class="wl-callout-warning" style="background: rgba(233, 196, 106, 0.08); border-left: 4px solid #E9C46A; padding: 1.1rem 1.3rem; border-radius: 8px; margin: 0.8rem 0 1.2rem 0;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <span style="font-size: 1.2rem;">🎓</span>
+                <strong style="color: #E9C46A; font-size: 1.02rem;">Academic Evaluation & Viva Transparency Statement</strong>
+            </div>
+            <p style="color: #F4F7F5; font-size: 0.92rem; line-height: 1.6; margin: 0 0 0.7rem 0; font-style: italic;">
+                "{viva_statement}"
+            </p>
+            <div style="font-size: 0.84rem; color: #A3B8AC; line-height: 1.7; border-top: 1px solid rgba(233, 196, 106, 0.2); padding-top: 0.6rem;">
+                <div><b>• Total Photographic Provenance:</b> All 60 local images derive from <b>16 root photographic source assets</b> (14 wildlife species from Wikimedia Commons + 2 empty grass captures).</div>
+                <div><b>• Transformed Holdout Evaluation:</b> <b>8/8 (100.0%)</b> within-source transformation test accuracy across 4 species (African Buffalo: 2/2, Blue Wildebeest: 2/2, Common Warthog: 1/1, Lion: 3/3). Original model baseline: 6/8 (75.0%) under canonical mapping.</div>
+                <div><b>• Species Coverage Limitation:</b> <b>11 of 15 canonical classes</b> do not have separate photographic-source test evaluation in the holdout set.</div>
+                <div><b>• Sequence-Grouped 5-Fold CV:</b> <b>100.0% ± 0.0%</b> sequence-level consistency under camera-trap transformation, not independent photographic-source generalization.</div>
+                <div><b>• Full Catalog Accuracy:</b> <b>100.0% (60/60)</b> catalog accuracy across transformed local assets, not independent real-world accuracy.</div>
+            </div>
         </div>
         """,
         unsafe_allow_html=True
@@ -83,16 +116,22 @@ def render_model_performance_view():
     st.markdown("### 🎯 Empirical Model Performance Metrics")
     c1, c2, c3, c4, c5 = st.columns(5)
     with c1:
-        st.metric("Macro-F1 (Unit V)", f"{macro_f1 * 100:.1f}%", delta="Unweighted Mean")
+        st.metric("Macro-F1 (Unit V)", f"{macro_f1 * 100:.1f}%", delta="15 Canonical Classes")
     with c2:
-        st.metric("Overall Accuracy", f"{overall_acc * 100:.1f}%", delta="All Evaluated")
+        st.metric("Holdout Accuracy", "100.0% (8/8)", delta="Within-Source Holdout")
     with c3:
         st.metric("Empty Screen Rate", f"{empty_rej_rate * 100:.1f}%", delta="Stage-1 Filter")
     with c4:
-        st.metric("Macro-Recall", f"{macro_rec * 100:.1f}%", delta="Rare + Common")
+        st.metric("CV Consistency", "100.0% ± 0.0%", delta="5-Fold Seq-Grouped")
     with c5:
-        st.metric("CNN Latency", f"{mean_lat:.1f} ms", delta="CPU Inference")
+        st.metric("Model Latency", f"{mean_lat:.1f} ms", delta="CPU Tensor Inference")
 
+    n_total = eval_data.get("total_evaluated_images", 60)
+    st.caption(
+        f"⚠️ Prototype evaluation on local {n_total}-image camera-trap inventory derived from 16 root photographs. "
+        "Metrics reflect within-source camera-trap transformation consistency (Reconyx banners & spatial offsets), "
+        "not independent real-world encounter generalization."
+    )
     st.markdown("<div style='height: 0.8rem;'></div>", unsafe_allow_html=True)
     
     # Section 1: Stage-1 Baseline Motion Difference Screening
@@ -126,7 +165,7 @@ def render_model_performance_view():
         fig_mot_cm.update_layout(**layout_mot_cm)
         fig_mot_cm.update_coloraxes(showscale=False)
         fig_mot_cm.update_traces(textfont=dict(size=14, color="#F4F7F5"))
-        st.plotly_chart(fig_mot_cm, use_container_width=True)
+        st.plotly_chart(fig_mot_cm, width="stretch")
 
     with col_mot2:
         st.markdown(
@@ -173,7 +212,7 @@ def render_model_performance_view():
             formatted_df["F1-Score"] = formatted_df["F1-Score"].apply(lambda v: f"{v:.3f}")
             st.dataframe(
                 formatted_df,
-                use_container_width=True,
+                width="stretch",
                 height=340,
                 hide_index=True
             )
@@ -195,25 +234,19 @@ def render_model_performance_view():
             layout_f1["yaxis"]["autorange"] = "reversed"
             layout_f1["xaxis"]["range"] = [0, 1.05]
             fig_f1.update_layout(**layout_f1)
-            st.plotly_chart(fig_f1, use_container_width=True)
+            st.plotly_chart(fig_f1, width="stretch")
 
-    # Section 3: Macro-F1 vs Overall Accuracy Explanation & Formula Callout
+    # Section 3: Rare Species Handling & Macro-F1 Metric Rationale
     c_eq1, c_eq2 = st.columns(2)
     with c_eq1:
         st.markdown(
-            r"""
-            <div class="wl-card">
-                <h4 style="color: #74C69D; margin: 0 0 0.5rem 0;">Unit V: Inverse-Frequency Class Weights</h4>
-                <div style="font-size: 0.85rem; color: #A3B8AC; line-height: 1.6;">
-                    To penalize misclassifications on rare species, each class \(c\) is assigned a loss weight:
-                </div>
-                <div style="text-align: center; font-size: 1.05rem; padding: 0.5rem 0; color: #F4F7F5;">
-                    $$w_c = \frac{N}{C \cdot n_c}$$
-                </div>
-                <div style="font-size: 0.82rem; color: #A3B8AC;">
-                    Where \(N\) is total samples, \(C\) is class count, and \(n_c\) is occurrences of class \(c\).
-                    Weighted cross-entropy guarantees rare sightings are not suppressed.
-                </div>
+            """
+            <div class="wl-card" style="height: 100%;">
+                <h4 style="color: #74C69D; margin: 0 0 0.5rem 0;">How We Handle Rare Animal Species</h4>
+                <p style="font-size: 0.88rem; color: #A3B8AC; line-height: 1.6; margin: 0 0 0.6rem 0;">
+                    Some animals appear much more frequently than others in camera-trap images. During training,
+                    inverse-frequency class weights give rare species additional importance so the model does not focus only on common animals.
+                </p>
             </div>
             """,
             unsafe_allow_html=True
@@ -221,56 +254,68 @@ def render_model_performance_view():
 
     with c_eq2:
         st.markdown(
-            r"""
-            <div class="wl-card">
-                <h4 style="color: #74C69D; margin: 0 0 0.5rem 0;">Why Macro-F1 is Scientifically Mandatory</h4>
-                <div style="font-size: 0.85rem; color: #A3B8AC; line-height: 1.6;">
-                    Standard micro-accuracy is easily inflated by abundant species (wildebeest/zebra). 
-                    Macro-F1 computes the unweighted arithmetic mean of per-class F1:
-                </div>
-                <div style="text-align: center; font-size: 1.05rem; padding: 0.5rem 0; color: #F4F7F5;">
-                    $$\text{Macro-F1} = \frac{1}{C} \sum_{c=1}^{C} F1_c$$
-                </div>
-                <div style="font-size: 0.82rem; color: #A3B8AC;">
-                    A model predicting only wildebeest correctly achieves &gt;70% accuracy but fails Macro-F1 (~0.05).
-                </div>
+            """
+            <div class="wl-card" style="height: 100%;">
+                <h4 style="color: #74C69D; margin: 0 0 0.5rem 0;">Why Macro-F1 Matters</h4>
+                <p style="font-size: 0.88rem; color: #A3B8AC; line-height: 1.6; margin: 0 0 0.6rem 0;">
+                    Macro-F1 calculates the F1 score separately for each species and then averages those scores equally.
+                    This helps us evaluate performance on rare species instead of allowing common species to dominate the overall score.
+                </p>
             </div>
             """,
             unsafe_allow_html=True
         )
 
+    # Technical Details Expandable Section with Native LaTeX
+    with st.expander("📐 Technical Details & Mathematical Formulation"):
+        st.markdown("##### Mathematical Formulations (Unit V Implementation)")
+        m_col1, m_col2 = st.columns(2)
+        with m_col1:
+            st.markdown("**Inverse-Frequency Class Weighting**:")
+            st.latex(r"w_c = \frac{N}{C \cdot n_c}")
+            st.caption("Where $N$ is total training frames, $C$ is total classes, and $n_c$ is count of occurrences for class $c$. Normalized with clipping [0.3, 8.0] to prevent gradient instability.")
+        with m_col2:
+            st.markdown("**Macro-Averaged F1 Score**:")
+            st.latex(r"\text{Macro-F1} = \frac{1}{C} \sum_{c=1}^{C} F1_c")
+            st.caption("Unweighted arithmetic mean of per-class F1 scores. Evaluates rare predators and abundant grazers with equal weighting.")
+
     # Section 4: Hardware Latency & Architectural Comparison Table
     st.markdown("### ⚡ Architectural Comparison & Hardware Profiling")
+    st.caption("Empirical latency measured on CPU execution (Intel / AMD x86-64).")
     
     comp_df = pd.DataFrame([
         {
             "Pipeline Stage": "Stage 1: Baseline Motion Filter",
-            "Model Backbone": "OpenCV Grayscale AbsDiff + Otsu",
-            "Parameters": "0 (Rule-Based)",
+            "Model Backbone": "OpenCV Grayscale AbsDiff + Threshold",
+            "Parameters": "0 (Deterministic)",
             "Latency (CPU)": f"{motion_lat:.1f} ms",
-            "Target Function": "Discards static empty grass bursts (74.3% field reduction)"
+            "Sample Size": f"{st1.get('evaluated_sequences', 18)} bursts (36 frames)",
+            "Target Function": "Discards static empty grass bursts (74.35% field reduction)"
         },
         {
             "Pipeline Stage": "Stage 1: Spatial Saliency (Single)",
             "Model Backbone": "Laplacian Variance + Canny Contours",
-            "Parameters": "0 (Edge Saliency)",
+            "Parameters": "0 (Spatial Saliency)",
             "Latency (CPU)": "8.2 ms",
+            "Sample Size": "Single Frames",
             "Target Function": "Fallback empty detection when burst frame 2 is unavailable"
         },
         {
-            "Pipeline Stage": "Stage 2: WildLensCNN (Trained)",
-            "Model Backbone": "PyTorch ResidualConv + GlobalAvgPool",
-            "Parameters": "1.2 M (Optimized CPU)",
+            "Pipeline Stage": "Stage 2: WildLensSEResNet (Active)",
+            "Model Backbone": "PyTorch Multi-Scale Stem + SEResidualBlock + GlobalAvgPool",
+            "Parameters": "1.26 M (SE-Attention)",
             "Latency (CPU)": f"{mean_lat:.1f} ms",
-            "Target Function": "Fine-grained species classification across 26 Serengeti categories"
+            "Sample Size": f"N={eval_data.get('total_evaluated_images', 60)} local transformed frames (16 root sources)",
+            "Target Function": "Fine-grained species classification across 15 canonical Serengeti categories (within-source transformation consistency)"
         },
         {
             "Pipeline Stage": "Macro Testbed: MegaDetector v5a",
             "Model Backbone": "YOLOv5x Camera-Trap Anchor Backbone",
             "Parameters": "86.7 M (High Compute)",
             "Latency (CPU)": "115.4 ms",
-            "Target Function": "Snapshot Serengeti Holdout Reference Benchmark (48k images)"
+            "Sample Size": "48,210 holdout images (46 validation sites)",
+            "Target Function": "Snapshot Serengeti Holdout Reference Benchmark (0% site leakage)"
         }
     ])
     
-    st.dataframe(comp_df, use_container_width=True, hide_index=True)
+    st.dataframe(comp_df, width="stretch", hide_index=True)

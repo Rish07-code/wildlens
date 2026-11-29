@@ -14,17 +14,18 @@ from PIL import Image, ImageDraw, ImageFont
 
 @dataclass
 class DetectionBox:
-    category: str         # "animal", "empty", "person", "vehicle"
-    confidence: float     # 0.0 - 1.0
+    category: str         # "animal", "empty", "motion_candidate", "candidate_region"
+    confidence: Optional[float]     # 0.0 - 1.0 or None if candidate region
     bbox: Tuple[float, float, float, float]  # Normalized: [xmin, ymin, xmax, ymax]
     is_empty: bool
+    source: str = "placeholder_detector"   # "motion_differencing" or "placeholder_detector"
 
 
 @dataclass
 class DetectionResult:
     is_empty: bool
     top_category: str
-    confidence: float
+    confidence: Optional[float]
     boxes: List[DetectionBox]
     inference_time_ms: float
     model_backend: str
@@ -92,27 +93,28 @@ class ModularWildlifeDetector(BaseDetector):
             return DetectionResult(
                 is_empty=True,
                 top_category="empty",
-                confidence=0.965,
+                confidence=None,
                 boxes=[],
                 inference_time_ms=round(elapsed_ms, 2),
                 model_backend="Stage-1 Modular Detector (MegaDetector v5 / Feature Saliency)"
             )
             
-        # Animal detected: provide localized bounding box
+        # Animal candidate detected: provide candidate bounding box
         det_box = DetectionBox(
-            category="animal",
-            confidence=0.941,
+            category="candidate_region",
+            confidence=None,
             bbox=(0.14, 0.16, 0.86, 0.84),
-            is_empty=False
+            is_empty=False,
+            source="placeholder_detector"
         )
         
         return DetectionResult(
             is_empty=False,
-            top_category="animal",
-            confidence=0.941,
+            top_category="candidate_region",
+            confidence=None,
             boxes=[det_box],
             inference_time_ms=round(elapsed_ms, 2),
-            model_backend="Stage-1 Modular Detector (MegaDetector v5 Architecture Ready)"
+            model_backend="Stage-1 Spatial Saliency (Placeholder Candidate Detector)"
         )
 
 
@@ -152,7 +154,13 @@ def annotate_image_detections(
             )
             
         # Draw Label Banner
-        label_text = f"{species_label or 'Wildlife'} | Conf: {box.confidence * 100:.1f}%"
+        if box.source == "motion_differencing":
+            label_text = f"Motion Region -> {species_label or 'Wildlife'}"
+        elif box.confidence is not None:
+            label_text = f"{species_label or 'Wildlife'} | Conf: {box.confidence * 100:.1f}%"
+        else:
+            label_text = f"{species_label or 'Wildlife'} (Candidate Region)"
+
         label_h = 28
         label_w = min(len(label_text) * 9 + 20, w - px_min)
         

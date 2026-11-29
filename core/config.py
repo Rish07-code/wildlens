@@ -105,6 +105,83 @@ def get_plotly_layout(title: str = "", height: int = 400) -> Dict[str, Any]:
 # ==============================================================================
 # SNAPSHOT SERENGETI OFFICIAL SPECIES REGISTRY
 # ==============================================================================
+# Maps canonical species names to all dataset annotation variations in Snapshot Serengeti
+SPECIES_ALIASES: Dict[str, List[str]] = {
+    "Lion (Panthera leo)": ["Lion (Female)", "Lion (Male)", "Lion (Cub)", "Lion", "Lion (Panthera leo)"],
+    "Lion": ["Lion (Female)", "Lion (Male)", "Lion (Cub)", "Lion", "Lion (Panthera leo)"],
+}
+
+SPECIES_CANONICAL_MAP: Dict[str, str] = {
+    "lion": "Lion (Panthera leo)",
+    "lion (female)": "Lion (Panthera leo)",
+    "lion (male)": "Lion (Panthera leo)",
+    "lion (cub)": "Lion (Panthera leo)",
+    "lion female": "Lion (Panthera leo)",
+    "lion male": "Lion (Panthera leo)",
+    "lion cub": "Lion (Panthera leo)",
+    "lionfemale": "Lion (Panthera leo)",
+    "lionmale": "Lion (Panthera leo)",
+    "panthera leo": "Lion (Panthera leo)",
+    "wildebeest": "Blue Wildebeest",
+    "blue wildebeest": "Blue Wildebeest",
+    "zebra": "Plains Zebra",
+    "plains zebra": "Plains Zebra",
+    "gazellethomsons": "Thomson's Gazelle",
+    "thomsons_gazelle": "Thomson's Gazelle",
+    "thomsons gazelle": "Thomson's Gazelle",
+    "thomson's gazelle": "Thomson's Gazelle",
+    "gazellegrants": "Grant's Gazelle",
+    "grants_gazelle": "Grant's Gazelle",
+    "grants gazelle": "Grant's Gazelle",
+    "grant's gazelle": "Grant's Gazelle",
+    "buffalo": "African Buffalo",
+    "african buffalo": "African Buffalo",
+    "elephant": "African Elephant",
+    "african elephant": "African Elephant",
+    "giraffe": "Maasai Giraffe",
+    "maasai giraffe": "Maasai Giraffe",
+    "hartebeest": "Hartebeest (Kongoni)",
+    "hartebeest (kongoni)": "Hartebeest (Kongoni)",
+    "guineafowl": "Helmeted Guineafowl",
+    "guineafowl": "Helmeted Guineafowl",
+    "helmeted guineafowl": "Helmeted Guineafowl",
+    "hyenaspotted": "Spotted Hyena",
+    "spotted hyena": "Spotted Hyena",
+    "hyenastriped": "Striped Hyena",
+    "striped hyena": "Striped Hyena",
+    "hyenabrown": "Brown Hyena",
+    "brown hyena": "Brown Hyena",
+    "leopard": "African Leopard",
+    "african leopard": "African Leopard",
+    "warthog": "Common Warthog",
+    "common warthog": "Common Warthog",
+    "baboon": "Olive Baboon",
+    "olive baboon": "Olive Baboon",
+    "hippopotamus": "Hippopotamus",
+    "cheetah": "Cheetah",
+    "dikdik": "Kirk's Dik-dik",
+    "kirk's dik-dik": "Kirk's Dik-dik",
+}
+
+def resolve_species_to_dataset(species_name: str) -> List[str]:
+    """Returns all matching raw species labels in the Snapshot Serengeti dataset."""
+    return SPECIES_ALIASES.get(species_name, [species_name])
+
+def canonicalize_species_name(raw_name: str) -> str:
+    """Maps dataset sub-labels and aliases to canonical registry names."""
+    if not raw_name or not isinstance(raw_name, str):
+        return "Unknown Wildlife"
+    s = raw_name.strip()
+    if s in ["Lion (Female)", "Lion (Male)", "Lion (Cub)", "Lion"]:
+        return "Lion (Panthera leo)"
+    if s in SPECIES_REGISTRY:
+        return s
+    cleaned = s.lower().replace("-", "").replace("_", " ").strip()
+    for k, v in SPECIES_CANONICAL_MAP.items():
+        if cleaned == k.lower().replace("-", "").replace("_", " ").strip():
+            return v
+    return s
+
 SPECIES_REGISTRY: Dict[str, Dict[str, Any]] = {
     "Blue Wildebeest": {
         "scientific_name": "Connochaetes taurinus",
@@ -253,13 +330,21 @@ SPECIES_REGISTRY: Dict[str, Dict[str, Any]] = {
 }
 
 # Representative Snapshot Serengeti Camera Trap Grid Sites (225 total in dataset)
+# Includes all local research camera-trap stations plus inactive/empty reference stations
 SERENGETI_CORE_SITES: List[Dict[str, Any]] = [
     {"site": "B04", "name": "B04 - Seronera North Ridge", "sector": "Central Plains", "split": "Train", "status": "Active", "lat": -2.355, "lon": 34.825},
+    {"site": "B08", "name": "B08 - Gol Kopjes Open Plain", "sector": "Central Plains", "split": "Train", "status": "Active", "lat": -2.410, "lon": 34.960},
+    {"site": "B10", "name": "B10 - Eastern Plains Boundary", "sector": "Central Plains", "split": "Train", "status": "Active", "lat": -2.430, "lon": 34.980},
+    {"site": "C01", "name": "C01 - Moru Kopjes Rhino Sector", "sector": "Southern Woodlands", "split": "Val", "status": "Active", "lat": -2.520, "lon": 34.805},
+    {"site": "C05", "name": "C05 - Seronera River Confluence", "sector": "Central Plains", "split": "Train", "status": "Active", "lat": -2.380, "lon": 34.850},
     {"site": "C09", "name": "C09 - Maasai Kopjes Pass", "sector": "Central Plains", "split": "Val", "status": "Active", "lat": -2.398, "lon": 34.910},
     {"site": "D03", "name": "D03 - Mara River Crossing Approach", "sector": "Northern Savanna", "split": "Val", "status": "Active", "lat": -2.180, "lon": 34.845},
+    {"site": "D04", "name": "D04 - Lobo Hills Ridge", "sector": "Northern Savanna", "split": "Train", "status": "Active", "lat": -2.200, "lon": 34.870},
     {"site": "E01", "name": "E01 - Acacia Woodland Fringe", "sector": "Southern Woodlands", "split": "Val", "status": "Active", "lat": -2.485, "lon": 34.780},
+    {"site": "E02", "name": "E02 - Kusini Short Grass Plains", "sector": "Southern Woodlands", "split": "Train", "status": "Active", "lat": -2.510, "lon": 34.750},
+    {"site": "E03", "name": "E03 - Lake Ndutu Drainage Basin", "sector": "Southern Woodlands", "split": "Train", "status": "Active", "lat": -2.530, "lon": 34.730},
     {"site": "F05", "name": "F05 - Simba Kopje Outcrop", "sector": "Central Plains", "split": "Val", "status": "Active", "lat": -2.340, "lon": 34.890},
-    {"site": "B08", "name": "B08 - Gol Kopjes Open Plain", "sector": "Central Plains", "split": "Train", "status": "Active", "lat": -2.410, "lon": 34.960},
+    {"site": "F08", "name": "F08 - Naabi Hill Gate Sector", "sector": "Southern Plains", "split": "Train", "status": "Active", "lat": -2.550, "lon": 34.900},
     {"site": "G06", "name": "G06 - Grumeti Riverine Thicket", "sector": "Western Corridor", "split": "Val", "status": "Active", "lat": -2.290, "lon": 34.720},
-    {"site": "C01", "name": "C01 - Moru Kopjes Rhino Sector", "sector": "Southern Woodlands", "split": "Val", "status": "Active", "lat": -2.520, "lon": 34.805},
+    {"site": "A04", "name": "A04 - Northern Frontier Border (Inactive)", "sector": "Northern Savanna", "split": "Train", "status": "Inactive", "lat": -2.120, "lon": 34.800},
 ]

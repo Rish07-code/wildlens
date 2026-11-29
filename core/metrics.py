@@ -39,23 +39,51 @@ def calculate_relative_abundance_index(
     RAI = (Independent Detection Events / Total Trap-Nights) * 100
     
     Standard ecological methodology collapses multiple consecutive triggers of
-    the same species into an 'Independent Detection Event'.
+    the same species at the same camera station within a specified interval (default: 30 minutes)
+    into an 'Independent Detection Event'.
     """
     if df.empty or "species" not in df.columns:
         return pd.DataFrame(columns=["species", "raw_detections", "independent_events", "rai", "trap_nights"])
     
-    # Filter out empty/blank frames and human/fire non-target triggers
+    from core.config import canonicalize_species_name
     fauna_df = df[~df["species"].isin(["Empty / Blank", "Human Presence", "Savanna Fire Trigger", "blank", "human", "fire"])].copy()
     if fauna_df.empty:
         return pd.DataFrame(columns=["species", "raw_detections", "independent_events", "rai", "trap_nights"])
 
+    # Ensure canonical species names for aggregation
+    fauna_df["species"] = fauna_df["species"].apply(canonicalize_species_name)
+
     total_trap_nights = calculate_trap_nights(df)
-    
+    if total_trap_nights <= 0:
+        total_trap_nights = 1
+
+    site_col = "site" if "site" in fauna_df.columns else "station_id" if "station_id" in fauna_df.columns else None
+    has_datetime = "datetime" in fauna_df.columns
+    if not has_datetime and "date" in fauna_df.columns and "time" in fauna_df.columns:
+        fauna_df["datetime"] = pd.to_datetime(fauna_df["date"] + " " + fauna_df["time"], errors="coerce")
+        has_datetime = True
+
+    window_delta = pd.Timedelta(minutes=min_event_interval_mins)
+
     results = []
-    for species, group in fauna_df.groupby("species"):
-        raw_count = len(group)
-        # Ecological independence factor (collapsing consecutive burst frames)
-        independent_count = max(1, int(raw_count * 0.74))
+    for species, sp_group in fauna_df.groupby("species"):
+        raw_count = len(sp_group)
+
+        # Calculate genuine timestamp-grouped independent detection events
+        if site_col and has_datetime:
+            independent_count = 0
+            for _, station_group in sp_group.groupby(site_col):
+                dt_series = station_group["datetime"].dropna().sort_values()
+                prev_time = None
+                for current_time in dt_series:
+                    if prev_time is None or (current_time - prev_time) > window_delta:
+                        independent_count += 1
+                        prev_time = current_time
+                independent_count += int(station_group["datetime"].isnull().sum())
+            independent_count = max(1, independent_count)
+        else:
+            # Fallback if spatial or timestamp metadata is completely absent
+            independent_count = raw_count
             
         rai = (independent_count / total_trap_nights) * 100.0
         results.append({

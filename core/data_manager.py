@@ -64,12 +64,14 @@ def export_darwin_core_format(df: pd.DataFrame) -> str:
     Exports camera-trap observations in standardized Darwin Core (DwC-A) CSV format,
     the international biodiversity informatics standard used by GBIF and scientific archives.
     """
+    from core.config import canonicalize_species_name
     dwc_records = []
     for _, row in df.iterrows():
-        sp = row.get("species", "")
-        if sp in ["Empty / Blank", "blank", "Human Presence", "human", "Savanna Fire Trigger", "fire"]:
+        raw_sp = str(row.get("species", ""))
+        if raw_sp in ["Empty / Blank", "blank", "Human Presence", "human", "Savanna Fire Trigger", "fire"]:
             continue
             
+        sp = canonicalize_species_name(raw_sp)
         rec_id = row.get("capture_id", row.get("record_id", f"DWC-{id(row)}"))
         site_id = row.get("site", row.get("station_id", "Serengeti-Grid"))
         dt_val = row.get("datetime", row.get("timestamp", row.get("date", "2012-07-01")))
@@ -86,7 +88,7 @@ def export_darwin_core_format(df: pd.DataFrame) -> str:
             "locality": f"Serengeti National Park (Station {site_id})",
             "vernacularName": sp,
             "scientificName": sci_name,
-            "individualCount": int(row.get("count_median", 1)),
+            "individualCount": int(row.get("count_median", 1)) if pd.notnull(row.get("count_median")) else 1,
             "identificationRemarks": "Machine classified & citizen-science verified",
             "recordedBy": f"Snapshot Serengeti Camera-Trap {site_id}",
             "license": "CC-BY 4.0 Snapshot Serengeti Research Initiative"

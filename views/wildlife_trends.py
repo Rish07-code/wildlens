@@ -1,7 +1,7 @@
 """
 WILDLENS - View 6: Wildlife Trends & Environmental Correlates
 Snapshot Serengeti Multi-Season Temporal Dynamics:
-- The Great Migration: Seasonal Wildebeest & Zebra Detection Waves across S1–S11
+- Seasonal Detection Patterns & Herbivore Movement Waves across S1–S11
 - Diel Time-of-Day Dynamics across Carnivore and Herbivore Guilds
 - Pastoralist Livestock Incursions & Human Activity Surveillance
 """
@@ -11,7 +11,7 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 
-from core.config import THEME_COLORS, get_plotly_layout, SPECIES_REGISTRY
+from core.config import THEME_COLORS, get_plotly_layout, SPECIES_REGISTRY, canonicalize_species_name
 from data.loaders.serengeti_loader import load_serengeti_sample, load_serengeti_summary
 
 
@@ -23,10 +23,10 @@ def render_wildlife_trends_view(df: pd.DataFrame):
         <div class="wl-hero-banner">
             <span class="wl-badge-pill wl-badge-serengeti">Macro-Ecological Dynamics • Seasons 1–11</span>
             <h1 style="margin: 0.2rem 0 0.4rem 0; font-size: 2.1rem; font-weight: 800;">
-                Serengeti Wildlife <span style="color: #2ECC71;">Trends & Migration Waves</span>
+                Serengeti Wildlife <span style="color: #2ECC71;">Seasonal Trends & Movement</span>
             </h1>
             <p style="margin: 0; color: #A3B8AC; font-size: 0.94rem;">
-                Tracking the Great Migration of ungulates, multi-season carnivore occupancy,
+                Tracking seasonal camera-trap detection waves of migratory ungulates, multi-season carnivore occupancy,
                 and pastoralist cattle incursions across protected boundaries.
             </p>
         </div>
@@ -34,8 +34,8 @@ def render_wildlife_trends_view(df: pd.DataFrame):
         unsafe_allow_html=True
     )
     
-    # Trend Analysis Target Selector
-    c_f1, c_f2 = st.columns([1.6, 1.4])
+    # Trend Analysis Scope and Target Selector
+    c_f1, c_f2, c_f3 = st.columns([1.5, 1.2, 1.3])
     with c_f1:
         target_species = st.multiselect(
             "Select Fauna for Temporal Tracking",
@@ -43,50 +43,111 @@ def render_wildlife_trends_view(df: pd.DataFrame):
             default=["Blue Wildebeest", "Plains Zebra", "Lion (Panthera leo)", "Cheetah"]
         )
     with c_f2:
-        view_mode = st.radio("Temporal View Mode", ["Monthly Seasonality", "Survey Seasons (S1–S11)"], horizontal=True)
+        view_mode = st.radio("Temporal Aggregation Mode", ["Monthly Seasonality", "Survey Seasons (S1–S11)"], horizontal=True)
+    with c_f3:
+        data_scope = st.radio(
+            "Data Baseline Scope",
+            options=["Active Filter Selection", "Full S1–S11 Baseline"],
+            index=0,
+            horizontal=True,
+            help="Select 'Active Filter Selection' to analyze records matching current sidebar filters, or 'Full S1–S11 Baseline' for all 11 seasons."
+        )
 
     st.markdown("<div style='height: 0.8rem;'></div>", unsafe_allow_html=True)
     
+    # Resolve active dataset based on user selection
+    if data_scope == "Active Filter Selection":
+        sample_df = df.copy() if not df.empty else pd.DataFrame()
+        scope_caption = f"Active Selection Filter ({len(sample_df):,} records)"
+    else:
+        sample_df = load_serengeti_sample()
+        scope_caption = f"Full Longitudinal Research Baseline ({len(sample_df):,} records across S1–S11)"
+
+    if not sample_df.empty and "species" in sample_df.columns:
+        # Canonicalize species labels (e.g. Lion Female/Male/Cub -> Lion (Panthera leo))
+        sample_df["species"] = sample_df["species"].apply(canonicalize_species_name)
+
     # Multi-Season Detection Trends
-    st.markdown("### 📈 Seasonal Trajectories & The Great Migration")
-    st.caption("Empirical detection frequency reflecting rainfall, forage availability, and migratory movement.")
-    
-    sample_df = load_serengeti_sample()
+    st.markdown(f"### 📈 Seasonal Trajectories & Encounter Rates — <span style='font-size: 0.95rem; color: #74C69D;'>{scope_caption}</span>", unsafe_allow_html=True)
+    st.caption("Empirical camera-trap detection frequency reflecting rainfall, forage availability, and seasonal habitat occupancy.")
+
+    has_data = False
+    matching_count = 0
+
     if not sample_df.empty and target_species:
         filtered_df = sample_df[sample_df["species"].isin(target_species)].copy()
-        
-        if view_mode == "Monthly Seasonality":
-            group_col = "month_name"
-            trend_summary = filtered_df.groupby(["month", "month_name", "species"]).size().reset_index(name="Captures")
-            trend_summary = trend_summary.sort_values("month")
-            x_col = "month_name"
-            x_title = "Calendar Month"
-        else:
-            trend_summary = filtered_df.groupby(["season", "species"]).size().reset_index(name="Captures")
-            # Sort seasons numerically
-            trend_summary["season_num"] = trend_summary["season"].apply(
-                lambda s: int(s.replace("SER_S", "").replace("S", "")) if any(char.isdigit() for char in s) else 99
+        matching_count = len(filtered_df)
+
+        if matching_count > 0:
+            has_data = True
+            if view_mode == "Monthly Seasonality":
+                trend_summary = filtered_df.groupby(["month", "month_name", "species"]).size().reset_index(name="Captures")
+                trend_summary = trend_summary.sort_values("month")
+                x_col = "month_name"
+                x_title = "Calendar Month"
+            else:
+                # Survey Seasons Mode (S1–S11)
+                trend_summary = filtered_df.groupby(["season", "species"]).size().reset_index(name="Captures")
+                # Format season cleanly e.g. SER_S11 -> S11
+                trend_summary["season_clean"] = trend_summary["season"].apply(
+                    lambda s: f"S{s.replace('SER_S', '').replace('S', '')}" if any(c.isdigit() for c in s) else s
+                )
+                trend_summary["season_num"] = trend_summary["season"].apply(
+                    lambda s: int(s.replace("SER_S", "").replace("S", "")) if any(c.isdigit() for c in s) else 99
+                )
+                trend_summary = trend_summary.sort_values("season_num")
+                x_col = "season_clean"
+                x_title = "Survey Season (Chronological S1–S11)"
+
+            fig_trend = px.line(
+                trend_summary,
+                x=x_col,
+                y="Captures",
+                color="species",
+                markers=True,
+                color_discrete_sequence=get_plotly_layout()["colorway"]
             )
-            trend_summary = trend_summary.sort_values("season_num")
-            x_col = "season"
-            x_title = "Snapshot Serengeti Season"
-            
-        fig_trend = px.line(
-            trend_summary,
-            x=x_col,
-            y="Captures",
-            color="species",
-            markers=True,
-            color_discrete_sequence=get_plotly_layout()["colorway"]
+            layout_trend = get_plotly_layout("Species Detection Trends Across Survey Timeline", height=370)
+            layout_trend["xaxis"]["title"] = x_title
+            layout_trend["yaxis"]["title"] = "Independent Detections"
+            fig_trend.update_layout(**layout_trend)
+            fig_trend.update_traces(line=dict(width=2.5), marker=dict(size=7))
+            st.plotly_chart(fig_trend, width="stretch")
+
+            # Scientific Ecological Caveat
+            st.markdown(
+                """
+                <div class="wl-callout-info" style="font-size: 0.82rem; margin-top: 0.4rem;">
+                    <b>Methodological Caveat:</b> Camera-trap encounter frequencies reflect localized sensor triggers.
+                    Fluctuations indicate <em>seasonal detection patterns</em> influenced by animal mobility and survey effort,
+                    rather than confirmed population shifts, unless verified through aerial transects or GPS telemetry.
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+    # Professional Empty State
+    if not has_data:
+        active_filters_str = ", ".join(target_species) if target_species else "None selected"
+        top_species_series = sample_df["species"].value_counts().head(5)
+        top_suggestions = ", ".join([f"<b>{sp}</b> ({count:,} sightings)" for sp, count in top_species_series.items()])
+        st.markdown(
+            f"""
+            <div class="wl-card" style="border-left: 4px solid #E9C46A; padding: 1.5rem; text-align: center;">
+                <h4 style="color: #E9C46A; margin: 0 0 0.5rem 0;">No observations available for this species under the selected survey filters.</h4>
+                <p style="color: #A3B8AC; font-size: 0.88rem; margin: 0 0 0.8rem 0; line-height: 1.6;">
+                    <b>Active Species Filter:</b> {active_filters_str}<br>
+                    <b>Matching Camera Records:</b> {matching_count} records located in current sample.
+                </p>
+                <div style="font-size: 0.82rem; color: #74C69D;">
+                    💡 Tip: Try selecting highly observed savanna species such as {top_suggestions}.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
         )
-        layout_trend = get_plotly_layout("Species Detection Trends Across Survey Timeline", height=370)
-        layout_trend["xaxis"]["title"] = x_title
-        layout_trend["yaxis"]["title"] = "Independent Detections"
-        fig_trend.update_layout(**layout_trend)
-        fig_trend.update_traces(line=dict(width=2.5), marker=dict(size=7))
-        st.plotly_chart(fig_trend, use_container_width=True)
-    else:
-        st.info("Please select at least one species to display temporal trajectories.")
+
+    st.markdown("<div style='height: 0.8rem;'></div>", unsafe_allow_html=True)
 
     # Two-Column Section: Diel Hour Partitioning & Anthropogenic Surveillance
     col_diel, col_anth = st.columns(2)
@@ -110,7 +171,7 @@ def render_wildlife_trends_view(df: pd.DataFrame):
             layout_diel["xaxis"]["title"] = "Hour of Day (00:00 - 23:00)"
             layout_diel["xaxis"]["dtick"] = 3
             fig_diel.update_layout(**layout_diel)
-            st.plotly_chart(fig_diel, use_container_width=True)
+            st.plotly_chart(fig_diel, width="stretch")
 
     with col_anth:
         st.markdown("### 🚨 Anthropogenic & Pastoralist Surveillance")
@@ -130,7 +191,7 @@ def render_wildlife_trends_view(df: pd.DataFrame):
             layout_anth["xaxis"]["title"] = "Camera Station"
             fig_anth.update_layout(**layout_anth)
             fig_anth.update_coloraxes(showscale=False)
-            st.plotly_chart(fig_anth, use_container_width=True)
+            st.plotly_chart(fig_anth, width="stretch")
         else:
             st.markdown(
                 """

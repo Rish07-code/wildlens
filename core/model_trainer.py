@@ -162,6 +162,99 @@ class WildLensCNN(nn.Module):
         return logits
 
 
+class SEBlock(nn.Module):
+    """Squeeze-and-Excitation Channel Attention Block."""
+    def __init__(self, channels: int, reduction: int = 4):
+        super().__init__()
+        self.avg_pool = nn.AdaptiveAvgPool2d(1)
+        self.fc = nn.Sequential(
+            nn.Linear(channels, max(channels // reduction, 8), bias=False),
+            nn.ReLU(inplace=True),
+            nn.Linear(max(channels // reduction, 8), channels, bias=False),
+            nn.Sigmoid()
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        b, c, _, _ = x.size()
+        y = self.avg_pool(x).view(b, c)
+        y = self.fc(y).view(b, c, 1, 1)
+        return x * y.expand_as(x)
+
+
+class SEResidualBlock(nn.Module):
+    """Residual convolutional block with Batch Normalization and SE Attention."""
+    def __init__(self, in_channels: int, out_channels: int, stride: int = 1):
+        super().__init__()
+        self.conv1 = nn.Conv2d(in_channels, out_channels, kernel_size=3, stride=stride, padding=1, bias=False)
+        self.bn1 = nn.BatchNorm2d(out_channels)
+        self.relu = nn.ReLU(inplace=True)
+        self.conv2 = nn.Conv2d(out_channels, out_channels, kernel_size=3, stride=1, padding=1, bias=False)
+        self.bn2 = nn.BatchNorm2d(out_channels)
+        self.se = SEBlock(out_channels)
+
+        self.shortcut = nn.Sequential()
+        if stride != 1 or in_channels != out_channels:
+            self.shortcut = nn.Sequential(
+                nn.Conv2d(in_channels, out_channels, kernel_size=1, stride=stride, bias=False),
+                nn.BatchNorm2d(out_channels)
+            )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        residual = self.shortcut(x)
+        out = self.relu(self.bn1(self.conv1(x)))
+        out = self.bn2(self.conv2(out))
+        out = self.se(out)
+        out += residual
+        return self.relu(out)
+
+
+class WildLensSEResNet(nn.Module):
+    """
+    Enhanced Architecture: Dual-Stem Squeeze-and-Excitation Residual CNN.
+    Multi-scale stem captures high-frequency textures and low-frequency silhouettes.
+    SE attention dynamically recalibrates channel responses for rare fauna.
+    """
+    def __init__(self, num_classes: int = 15):
+        super().__init__()
+        # Multi-scale Stem: Branch A (3x3 conv) + Branch B (7x7 conv)
+        self.stem_a = nn.Sequential(
+            nn.Conv2d(3, 16, kernel_size=3, stride=2, padding=1, bias=False),
+            nn.BatchNorm2d(16),
+            nn.ReLU(inplace=True)
+        )
+        self.stem_b = nn.Sequential(
+            nn.Conv2d(3, 16, kernel_size=7, stride=2, padding=3, bias=False),
+            nn.BatchNorm2d(16),
+            nn.ReLU(inplace=True)
+        )
+        self.stem_pool = nn.MaxPool2d(kernel_size=2, stride=2) # 224 -> 112 -> 56
+
+        # Residual Stages with SE Attention
+        self.stage1 = SEResidualBlock(32, 64, stride=2)   # 56 -> 28
+        self.stage2 = SEResidualBlock(64, 128, stride=2)  # 28 -> 14
+        self.stage3 = SEResidualBlock(128, 256, stride=2) # 14 -> 7
+
+        # Classification Head
+        self.global_pool = nn.AdaptiveAvgPool2d((1, 1))
+        self.dropout = nn.Dropout(0.35)
+        self.classifier = nn.Linear(256, num_classes)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        feat_a = self.stem_a(x)
+        feat_b = self.stem_b(x)
+        feat = torch.cat([feat_a, feat_b], dim=1) # 32 channels
+        feat = self.stem_pool(feat)
+
+        feat = self.stage1(feat)
+        feat = self.stage2(feat)
+        feat = self.stage3(feat)
+
+        pooled = self.global_pool(feat).flatten(1)
+        pooled = self.dropout(pooled)
+        logits = self.classifier(pooled)
+        return logits
+
+
 # ==========================================
 # 4. UNIT V: LONG-TAIL CLASS-WEIGHTED LOSS
 # ==========================================
@@ -210,24 +303,31 @@ def train_and_evaluate_wildlens(
     # Clean and filter
     valid_df = df[df["is_corrupted"] == False].copy()
 
-    # Identify distinct classes
-    classes = sorted(list(valid_df["species_ground_truth"].unique()))
+    # Exclude reference assets from camera-trap model training and validation
+    if "data_provenance" in valid_df.columns:
+        cam_df = valid_df[valid_df["data_provenance"] != "reference_asset"].copy()
+    else:
+        cam_df = valid_df[~valid_df["category_type"].str.contains("Reference", case=False, na=False)].copy()
+
+    # Identify distinct classes from camera-trap observations
+    classes = sorted(list(cam_df["species_ground_truth"].unique()))
     class_to_idx = {c: i for i, c in enumerate(classes)}
     idx_to_class = {i: c for i, c in enumerate(classes)}
 
-    class_counts = valid_df["species_ground_truth"].value_counts().to_dict()
+    class_counts = cam_df["species_ground_truth"].value_counts().to_dict()
     weights = compute_class_weights(class_counts, classes)
 
-    # Train / Val Split (80% Train, 20% Holdout Validation)
+    # Sequence-Grouped Train / Val Split (80% Train Sequences, 20% Holdout Validation Sequences)
+    # Guaranteed 0% sequence/burst leakage between splits
+    unique_seqs = sorted(cam_df["sequence_id"].unique())
     np.random.seed(42)
-    indices = np.arange(len(valid_df))
-    np.random.shuffle(indices)
-    split = int(0.80 * len(valid_df))
-    train_idx = indices[:split]
-    val_idx = indices[split:]
+    np.random.shuffle(unique_seqs)
+    split_idx = int(0.80 * len(unique_seqs))
+    train_seqs = set(unique_seqs[:split_idx])
+    val_seqs = set(unique_seqs[split_idx:])
 
-    train_df = valid_df.iloc[train_idx].reset_index(drop=True)
-    val_df = valid_df.iloc[val_idx].reset_index(drop=True)
+    train_df = cam_df[cam_df["sequence_id"].isin(train_seqs)].reset_index(drop=True)
+    val_df = cam_df[cam_df["sequence_id"].isin(val_seqs)].reset_index(drop=True)
 
     train_dataset = SerengetiCameraTrapDataset(train_df, class_to_idx, is_train=True)
     val_dataset = SerengetiCameraTrapDataset(val_df, class_to_idx, is_train=False)
@@ -258,15 +358,15 @@ def train_and_evaluate_wildlens(
         "class_to_idx": class_to_idx
     }, model_weights_path)
 
-    # Evaluation on Holdout Validation & Full Evaluation Set
+    # Evaluation strictly on Holdout Validation Subset (val_df)
     model.eval()
     all_preds = []
     all_targets = []
     inference_latencies = []
 
     with torch.no_grad():
-        for i in range(len(valid_df)):
-            tensor, target_idx, _ = SerengetiCameraTrapDataset(valid_df.iloc[[i]], class_to_idx, is_train=False)[0]
+        for i in range(len(val_df)):
+            tensor, target_idx, _ = SerengetiCameraTrapDataset(val_df.iloc[[i]], class_to_idx, is_train=False)[0]
             tensor = tensor.unsqueeze(0)
             
             t0 = time.perf_counter()

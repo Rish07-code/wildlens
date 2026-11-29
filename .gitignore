@@ -6,16 +6,21 @@ __pycache__/
 .Python
 env/
 venv/
+.venv/
 ENV/
 build/
 dist/
 *.egg-info/
+*.log
+*.tmp
 
 # Streamlit
 .streamlit/secrets.toml
+.streamlit/.cache/
 
-# Large Raw Archives & Backups
+# Large Raw Archives & External Dumps (>100MB)
 data/snapshot_serengeti/raw/*.zip
+data/snapshot_serengeti/raw/*.tar.gz
 _backup*/
 
 # IDE & OS
@@ -26,3 +31,11 @@ _backup*/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Local model backups - preserve on this computer
+models/backup_original/
+models/experiments/
+models/rollback_pre_phase3_20261129_1854/
+
+# Local test and scratch files
+scratch/

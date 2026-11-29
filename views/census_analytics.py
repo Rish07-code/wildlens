@@ -12,13 +12,16 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 
-from core.config import THEME_COLORS, get_plotly_layout, SPECIES_REGISTRY
+from core.config import THEME_COLORS, get_plotly_layout, SPECIES_REGISTRY, canonicalize_species_name
 from core.metrics import calculate_relative_abundance_index, calculate_trap_nights, calculate_diel_activity
 from data.loaders.serengeti_loader import load_serengeti_sample
 
 
 def render_census_analytics_view(df: pd.DataFrame):
     """Renders the Census Analytics and Relative Abundance module."""
+    df = df.copy()
+    if not df.empty and "species" in df.columns:
+        df["species"] = df["species"].apply(canonicalize_species_name)
     
     st.markdown(
         """
@@ -42,9 +45,9 @@ def render_census_analytics_view(df: pd.DataFrame):
         <div class="wl-callout-warning">
             <strong style="color: #E9C46A;">🔬 Methodological Principle & Census Caveat:</strong><br>
             Raw camera-trap image counts do <b>not</b> represent absolute animal population size. In camera-trap ecology,
-            consecutive triggers of the same individual within 30 minutes are collapsed into <b>Independent Detection Events</b>
+            consecutive triggers of the same individual within a project-defined 30-minute operational window are collapsed into <b>Independent Detection Events</b>
             and normalized against sampling effort as <b>Relative Abundance Index (RAI)</b>. Absolute population
-            census requires spatial mark-recapture (SECR) or aerial line-transect distance sampling.
+            census requires spatial mark-recapture (SECR) or aerial line-transect distance sampling. Note: the 30-minute interval is an operational modeling convention to prevent burst overcounting, not a universal biological law.
         </div>
         """,
         unsafe_allow_html=True
@@ -95,7 +98,7 @@ def render_census_analytics_view(df: pd.DataFrame):
         # Safe Plotly API to hide color scale - completely avoids KeyError: 'coloraxis'
         fig_rai.update_coloraxes(showscale=False)
         fig_rai.update_traces(textposition="outside", marker=dict(line=dict(color="#0A110D", width=1)))
-        st.plotly_chart(fig_rai, use_container_width=True)
+        st.plotly_chart(fig_rai, width="stretch")
     else:
         st.info("No fauna sightings to compute RAI.")
 
@@ -143,7 +146,7 @@ def render_census_analytics_view(df: pd.DataFrame):
     layout_diel["xaxis"]["dtick"] = 2
     layout_diel["yaxis"]["title"] = "Kernel Activity Density"
     fig_diel.update_layout(**layout_diel)
-    st.plotly_chart(fig_diel, use_container_width=True)
+    st.plotly_chart(fig_diel, width="stretch")
 
     # Group Size Distribution Analysis
     st.markdown("### 👥 Animal Group-Size Distribution (Snapshot Serengeti)")
@@ -174,7 +177,7 @@ def render_census_analytics_view(df: pd.DataFrame):
     fig_gs.update_layout(**layout_gs)
     fig_gs.update_coloraxes(showscale=False)
     fig_gs.update_traces(textposition="inside")
-    st.plotly_chart(fig_gs, use_container_width=True)
+    st.plotly_chart(fig_gs, width="stretch")
 
     # Detailed Abundance Data Matrix Table
     st.markdown("### 📋 Abundance Data Matrix")
@@ -186,6 +189,6 @@ def render_census_analytics_view(df: pd.DataFrame):
             "rai": "Relative Abundance Index (RAI / 100 TN)",
             "trap_nights": "Effort (Trap-Nights)"
         }),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )

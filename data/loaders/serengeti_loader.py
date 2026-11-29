@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 import pandas as pd
-import numpy as np
+from core.config import resolve_species_to_dataset, canonicalize_species_name
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 PROCESSED_DIR = BASE_DIR / "data" / "snapshot_serengeti" / "processed"
@@ -48,6 +48,8 @@ def load_serengeti_sample(
 ) -> pd.DataFrame:
     """
     Loads representative sample dataframe (67k+ records) with instant performance.
+    Applies global species canonicalisation at data loading boundary while preserving
+    original raw labels and demographic attributes (sex, age class).
     Supports filtering by season (S1-S11), train/val split, and species.
     """
     parquet_path = PROCESSED_DIR / "serengeti_sample.parquet"
@@ -56,12 +58,29 @@ def load_serengeti_sample(
         
     df = pd.read_parquet(parquet_path)
     
+    # Preserve original raw labels and demographic attributes
+    if "species" in df.columns:
+        if "species_original" not in df.columns:
+            df["species_original"] = df["species"]
+        # Extract demographic attributes where present
+        if "sex" not in df.columns:
+            df["sex"] = df["species_original"].apply(
+                lambda s: "Female" if "female" in str(s).lower() else ("Male" if "male" in str(s).lower() else "Unknown")
+            )
+        if "age_class" not in df.columns:
+            df["age_class"] = df["species_original"].apply(
+                lambda s: "Cub / Juvenile" if "cub" in str(s).lower() else "Adult / General"
+            )
+        # Apply canonical taxonomy mapping
+        df["species"] = df["species"].apply(canonicalize_species_name)
+
     if seasons:
         df = df[df["season"].isin(seasons)]
     if split and split != "All (Train + Val + Holdout)":
         df = df[df["split"] == split]
     if species:
-        df = df[df["species"].isin(species)]
+        canonical_targets = set([canonicalize_species_name(sp) for sp in species])
+        df = df[df["species"].isin(canonical_targets)]
         
     return df
 

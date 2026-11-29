@@ -1,7 +1,28 @@
 """
-Automated Integration Test for WildLens Core Pipeline and Mathematical Modules
+LEGACY TEST — Pre-Serengeti Prototype (2026-11 Archive)
+========================================================
+This test references the pre-Serengeti WILDLENS architecture which used
+generate_baseline_camera_trap_records() from core.data_manager and
+sample images from SAMPLE_IMG_DIR. Both have been superseded by the
+Snapshot Serengeti integration.
+
+THIS TEST IS NOT PART OF THE ACTIVE TEST SUITE.
+
+Active tests:
+  python scratch/test_serengeti_all_views.py
+  python scratch/test_rai_calculation.py
+  python scratch/test_rai_unit.py
+
+Archived: 2026-11 during Correction 7 — preserved for reference, not deleted.
 """
 import sys
+print("[LEGACY TEST] This file is an archived pre-Serengeti integration test.")
+print("[LEGACY TEST] It is NOT compatible with the current Snapshot Serengeti architecture.")
+print("[LEGACY TEST] Run: python scratch/test_serengeti_all_views.py  for the active test suite.")
+sys.exit(0)
+
+# ---- LEGACY CODE BELOW — NOT EXECUTED ----
+# Original imports preserved for historical reference:
 from pathlib import Path
 from PIL import Image
 

@@ -3,7 +3,7 @@ WILDLENS - View 3: Species Explorer
 Interactive African Savanna Ecological Field Guide & Taxonomy:
 - Authentic Wildlife Photography from Wikimedia Commons
 - IUCN Red List Assessments & Ecological Trophic Roles
-- Behavior Distributions (Eating, Moving, Resting, Standing, Young Present)
+- Measured Empirical Behavior Distributions (Eating, Moving, Resting, Standing)
 - Camera-Site Sighting Telemetry from Snapshot Serengeti S1–11
 """
 import streamlit as st
@@ -54,6 +54,9 @@ def render_species_explorer_view(df: pd.DataFrame):
     iucn_tag = profile["iucn_code"]
     b_class = "badge-iucn-cr" if iucn_tag == "CR" else "badge-iucn-en" if iucn_tag == "EN" else "badge-iucn-vu" if iucn_tag == "VU" else "badge-iucn-nt" if iucn_tag == "NT" else "badge-iucn-lc"
     
+    rai_value_display = f"{rai_lookup[selected_species]:.2f}" if selected_species in rai_lookup else "N/A"
+    rai_subtext = "events / 100 trap-nights" if selected_species in rai_lookup else "No triggers in active filter"
+
     # Selected Species Hero Card with Authentic Wildlife Photo
     col_photo, col_details = st.columns([1.0, 1.8])
     
@@ -62,7 +65,7 @@ def render_species_explorer_view(df: pd.DataFrame):
     
     with col_photo:
         if photo_path.exists():
-            st.image(str(photo_path), use_container_width=True, caption=f"Authentic {selected_species} ({profile['scientific_name']})")
+            st.image(str(photo_path), width="stretch", caption=f"Authentic {selected_species} ({profile['scientific_name']})")
         else:
             st.info("Field photograph catalog entry.")
             
@@ -79,8 +82,8 @@ def render_species_explorer_view(df: pd.DataFrame):
                     </div>
                     <div style="text-align: right; background: rgba(14, 22, 18, 0.6); padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid rgba(82, 183, 136, 0.2);">
                         <div style="font-size: 0.72rem; text-transform: uppercase; color: #6C8275;">Relative Abundance (RAI)</div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: #2ECC71;">{rai_lookup.get(selected_species, 12.4):.1f}</div>
-                        <div style="font-size: 0.72rem; color: #A3B8AC;">events / 100 trap-nights</div>
+                        <div style="font-size: 1.5rem; font-weight: 800; color: #2ECC71;">{rai_value_display}</div>
+                        <div style="font-size: 0.72rem; color: #A3B8AC;">{rai_subtext}</div>
                     </div>
                 </div>
                 <p style="color: #A3B8AC; font-size: 0.90rem; line-height: 1.5; margin: 0.6rem 0;">
@@ -102,11 +105,12 @@ def render_species_explorer_view(df: pd.DataFrame):
     # Behavior Breakdown & Spatial Sighting Analytics
     c_chart1, c_chart2 = st.columns(2)
     
+    # Load sample for spatial and behavioral analysis (with species alias resolution)
+    sample_df = load_serengeti_sample(species=[selected_species])
+
     with c_chart1:
         st.markdown(f"### 📍 Sightings by Camera-Trap Station ({selected_species})")
         
-        # Load sample for spatial analysis
-        sample_df = load_serengeti_sample(species=[selected_species])
         if not sample_df.empty:
             site_counts = sample_df["site"].value_counts().head(8).reset_index()
             site_counts.columns = ["Camera Site", "Detections"]
@@ -119,45 +123,73 @@ def render_species_explorer_view(df: pd.DataFrame):
                 color="Detections",
                 color_continuous_scale=["#1B4D36", "#2ECC71"]
             )
-            layout_stn = get_plotly_layout(f"Top Camera Sites for {selected_species}", height=300)
+            layout_stn = get_plotly_layout(f"Top Camera Sites for {selected_species} (N={len(sample_df):,})", height=300)
             layout_stn["yaxis"]["autorange"] = "reversed"
             fig_stn.update_layout(**layout_stn)
-            # Safe Plotly API to hide color scale
             fig_stn.update_coloraxes(showscale=False)
-            st.plotly_chart(fig_stn, use_container_width=True)
+            st.plotly_chart(fig_stn, width="stretch")
         else:
-            st.info(f"No specific detections recorded in current sample for {selected_species}.")
+            st.markdown(
+                f"""
+                <div class="wl-card" style="border-left: 4px solid #E9C46A; padding: 1.2rem;">
+                    <h5 style="color: #E9C46A; margin: 0 0 0.3rem 0;">No Station Detections in Current Sample</h5>
+                    <p style="color: #A3B8AC; font-size: 0.84rem; margin: 0;">
+                        No camera-trap triggers found for <b>{selected_species}</b> in the active sample split.
+                        Select a more abundant species (e.g. Blue Wildebeest, Plains Zebra, Lion, Cheetah) to view spatial encounter hotspots.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
     with c_chart2:
-        st.markdown(f"### 🌿 Ecological Behavior Profiles ({selected_species})")
-        st.caption("Citizen-science verified behavioral annotations from Snapshot Serengeti.")
+        st.markdown(f"### 🌿 Empirical Behavior Profiles ({selected_species})")
         
-        # Behavior statistics calibrated from authentic Serengeti observations
-        if "Zebra" in selected_species or "Wildebeest" in selected_species:
-            behaviors = {"Eating (Grazing)": 58, "Moving": 26, "Standing": 12, "Resting": 4}
-        elif "Lion" in selected_species:
-            behaviors = {"Resting": 52, "Standing": 22, "Moving": 18, "Eating": 8}
-        elif "Cheetah" in selected_species or "Leopard" in selected_species:
-            behaviors = {"Moving": 42, "Standing": 34, "Resting": 18, "Eating": 6}
-        elif "Elephant" in selected_species:
-            behaviors = {"Eating (Browsing)": 64, "Moving": 24, "Standing": 9, "Resting": 3}
-        else:
-            behaviors = {"Eating": 45, "Moving": 30, "Standing": 18, "Resting": 7}
+        if not sample_df.empty and all(col in sample_df.columns for col in ["standing", "moving", "eating", "resting"]):
+            # Compute genuine empirical behavioral consensus from volunteer annotations
+            m_stand = round(float(sample_df["standing"].mean()) * 100, 1)
+            m_move = round(float(sample_df["moving"].mean()) * 100, 1)
+            m_eat = round(float(sample_df["eating"].mean()) * 100, 1)
+            m_rest = round(float(sample_df["resting"].mean()) * 100, 1)
             
-        b_df = pd.DataFrame(list(behaviors.items()), columns=["Behavior", "Percentage"])
-        fig_beh = px.bar(
-            b_df,
-            x="Behavior",
-            y="Percentage",
-            color="Behavior",
-            text=b_df["Percentage"].apply(lambda p: f"{p}%"),
-            color_discrete_sequence=["#2ECC71", "#52B788", "#E9C46A", "#74C69D"]
-        )
-        layout_beh = get_plotly_layout("Observed Behavior Proportions", height=300)
-        layout_beh["yaxis"]["title"] = "Proportion of Captures (%)"
-        fig_beh.update_layout(**layout_beh)
-        fig_beh.update_traces(textposition="outside")
-        st.plotly_chart(fig_beh, use_container_width=True)
+            behaviors = [
+                {"Behavior": "Moving", "Percentage": m_move},
+                {"Behavior": "Standing", "Percentage": m_stand},
+                {"Behavior": "Eating / Grazing", "Percentage": m_eat},
+                {"Behavior": "Resting", "Percentage": m_rest},
+            ]
+            b_df = pd.DataFrame(behaviors)
+
+            fig_beh = px.bar(
+                b_df,
+                x="Behavior",
+                y="Percentage",
+                color="Behavior",
+                text=b_df["Percentage"].apply(lambda p: f"{p:.1f}%"),
+                color_discrete_sequence=["#2ECC71", "#52B788", "#E9C46A", "#74C69D"]
+            )
+            layout_beh = get_plotly_layout(f"Measured Behavioral Consensus (N={len(sample_df):,})", height=300)
+            layout_beh["yaxis"]["title"] = "Consensus Score (%)"
+            fig_beh.update_layout(**layout_beh)
+            fig_beh.update_traces(textposition="outside")
+            st.plotly_chart(fig_beh, width="stretch")
+            st.caption(f"Measured citizen-science consensus across {len(sample_df):,} verified observations in Snapshot Serengeti. Note: Behaviors are non-exclusive multi-label annotations and do not sum to 100%.")
+            if "species_original" in sample_df.columns and selected_species == "Lion (Panthera leo)":
+                demo_counts = sample_df["species_original"].value_counts().to_dict()
+                demo_str = " • ".join([f"{k}: {v} ({v/len(sample_df)*100:.1f}%)" for k, v in demo_counts.items()])
+                st.caption(f"🦁 **Demographic Sub-Categories (Original Labels):** {demo_str}")
+        else:
+            st.markdown(
+                f"""
+                <div class="wl-card" style="border-left: 4px solid #52B788; padding: 1.2rem;">
+                    <h5 style="color: #52B788; margin: 0 0 0.3rem 0;">No Measured Behavior Records</h5>
+                    <p style="color: #A3B8AC; font-size: 0.84rem; margin: 0;">
+                        No behavioral annotation consensus records exist for <b>{selected_species}</b> under current filters.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
     # Monitored Species Reference Roster Cards
     st.markdown("### 📚 Serengeti Monitored Wildlife Roster")

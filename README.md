@@ -92,6 +92,16 @@ Camera locations are completely separated between splits to prevent environmenta
 ### 4. Zero Fabricated AI Predictions
 All evaluation metrics are computed on the actual local camera-trap inventory (`models/evaluation_metrics.json`) using PyTorch, clearly distinguishing local test runs from macro validation benchmarks.
 
+### 5. Model Limitations
+- **Pilot Evaluation Scope**: The Stage-2 WildLensCNN was trained and pilot-evaluated on a local 60-image sequence-grouped prototype set (36 train frames, 10 holdout validation frames across 28 burst sequences). While it demonstrates class-weighted cross-entropy and residual architecture, production deployment requires distributed training across the complete Snapshot Serengeti 2.68M image archive.
+- **Stage-1 Detector Backend**: The Stage-1 bounding box generator utilizes OpenCV temporal difference contours and a spatial saliency candidate selector. For production field deployment, integration with a dedicated MegaDetector v5 / YOLOv8-camera-trap model is recommended.
+
+### 6. Scientific Limitations of Camera-Trap Data
+- **Encounters vs. Census**: Detections represent photographic encounters, not direct population abundance or animal density.
+- **Detection Probability Bias**: Sensor detection probability varies by animal body mass, ambient temperature, vegetation cover, and movement speed.
+- **Seasonal & Diel Patterns**: Frequency curves reflect sensor trigger rates and animal activity rhythms rather than absolute migration counts or regional population swings.
+- **Multi-Label Behaviors**: Behavioral classifications (standing, moving, eating, resting) are non-exclusive observational tags and do not sum to 100%.
+
 ---
 
 ## 📂 Navigation Modules
@@ -135,6 +145,14 @@ pip install -r requirements.txt
 ```bash
 # Train PyTorch WildLensCNN and generate evaluation metrics:
 python -m core.model_trainer
+```
+
+### Running the Test Suite
+```bash
+# Execute active integration and scientific verification tests:
+python scratch/test_final_verification.py
+python scratch/test_serengeti_all_views.py
+python scratch/test_rai_unit.py
 ```
 
 ### Launching the Dashboard
