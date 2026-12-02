@@ -23,6 +23,7 @@ import plotly.express as px
 
 from core.config import (
     THEME_COLORS, 
+    get_active_theme_colors,
     get_plotly_layout, 
     SPECIES_REGISTRY, 
     CAMERA_TRAPS_DIR, 
@@ -49,15 +50,16 @@ def load_inventory_df() -> pd.DataFrame:
 
 def render_image_analysis_view():
     """Renders the Dataset-First Wildlife Image Analysis workspace."""
-    
+    palette = get_active_theme_colors()
+
     st.markdown(
         """
         <div class="wl-hero-banner">
             <span class="wl-badge-pill wl-badge-serengeti">Dataset-First Research • Serengeti Camera Traps</span>
             <h1 style="margin: 0.2rem 0 0.4rem 0; font-size: 2.1rem; font-weight: 800;">
-                Camera-Trap <span style="color: #2ECC71;">Image Analysis & Motion Screening</span>
+                Camera-Trap <span style="color: var(--accent-emerald);">Image Analysis & Motion Screening</span>
             </h1>
-            <p style="margin: 0; color: #A3B8AC; font-size: 0.94rem;">
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">
                 Browse authentic Reconyx HC500 camera-trap burst sequences, test baseline temporal motion-difference
                 screening, and run PyTorch species classification with ground-truth verification.
             </p>
@@ -87,7 +89,7 @@ def render_image_analysis_view():
         stn_id = selected_stn.split(" - ")[0]
         st.markdown(
             f"""
-            <div style="padding-top: 1.6rem; font-size: 0.85rem; color: #74C69D;">
+            <div style="padding-top: 1.6rem; font-size: 0.85rem; color: var(--accent-mint);">
                 Station Code: <b>{stn_id}</b>
             </div>
             """,
@@ -238,8 +240,8 @@ def render_image_analysis_view():
 
                     st.markdown(
                         f"""
-                        <div style="background: #111B15; border: 1px solid #1B2B22; border-radius: 8px; padding: 6px; margin-bottom: 8px;">
-                            <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #74C69D; margin-bottom: 4px;">
+                        <div style="background: var(--bg-inset); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 6px; margin-bottom: 8px;">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--accent-mint); margin-bottom: 4px;">
                                 <span><b>{site}</b> • {season}</span>
                                 <span>Rank {rank}</span>
                             </div>
@@ -263,7 +265,7 @@ def render_image_analysis_view():
                     st.rerun()
             with p_c2:
                 st.markdown(
-                    f"<div style='text-align: center; padding-top: 0.5rem; font-size: 0.85rem; color: #A3B8AC;'>"
+                    f"<div style='text-align: center; padding-top: 0.5rem; font-size: 0.85rem; color: var(--text-secondary);'>"
                     f"Station <b>{stn_id}</b>: Page <b>{page}</b> of <b>{total_pages}</b> ({total_items} captures)</div>",
                     unsafe_allow_html=True
                 )
@@ -311,7 +313,7 @@ def render_image_analysis_view():
     st.markdown(
         f"""
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8rem;">
-            <h3 style="margin: 0;">🔬 Active Analysis: <span style="color: #2ECC71;">{active_data.get('image_filename', 'Unknown')}</span></h3>
+            <h3 style="margin: 0;">🔬 Active Analysis: <span style="color: var(--accent-emerald);">{active_data.get('image_filename', 'Unknown')}</span></h3>
             <span class="wl-badge-pill wl-badge-serengeti">{active_data.get('category_type', 'Camera Trap')}</span>
         </div>
         """,
@@ -392,14 +394,14 @@ def render_image_analysis_view():
             f"""
             <div class="wl-card">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
-                    <span style="font-weight: 700; font-size: 0.90rem; color: #F4F7F5;">Capture Metadata</span>
+                    <span style="font-weight: 700; font-size: 0.90rem; color: var(--text-primary);">Capture Metadata</span>
                     {gt_badge}
                 </div>
-                <div style="font-size: 0.84rem; line-height: 1.8; color: #A3B8AC;">
+                <div style="font-size: 0.84rem; line-height: 1.8; color: var(--text-secondary);">
                     <div>🆔 <b>Sequence ID:</b> <code>{seq_id}</code></div>
                     <div>📍 <b>Camera Site:</b> {active_data.get('site', 'Unknown')}</div>
                     <div>🗓️ <b>Survey Season:</b> {active_data.get('season', 'Unknown')}</div>
-                    <div>🏷️ <b>Ground Truth Species:</b> <b style="color: #F4F7F5;">{gt_label}</b></div>
+                    <div>🏷️ <b>Ground Truth Species:</b> <b style="color: var(--text-primary);">{gt_label}</b></div>
                     <div>⏱️ <b>Pipeline Latency:</b> {analysis_result['total_latency_ms']} ms</div>
                 </div>
             </div>
@@ -413,27 +415,28 @@ def render_image_analysis_view():
         # STAGE 1: MOTION & SCREENING
         mot_res: Optional[MotionFilterResult] = analysis_result.get("motion_result")
         if mot_res:
-            m_color = "#E9C46A" if mot_res.is_empty_motion else "#2ECC71"
+            m_color = "var(--accent-gold)" if mot_res.is_empty_motion else "var(--accent-emerald)"
+            m_badge_cls = "wl-badge-serengeti" if mot_res.is_empty_motion else "wl-badge-emerald"
             m_status = "EMPTY FRAME SCREENED OUT" if mot_res.is_empty_motion else "SIGNIFICANT ANIMAL MOTION CONFIRMED"
             
             st.markdown(
                 f"""
                 <div class="wl-card" style="border-left: 4px solid {m_color}; margin-bottom: 0.8rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 0.78rem; text-transform: uppercase; color: #A3B8AC; font-weight: 700;">
+                        <span style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700;">
                             Stage-1 Baseline Motion Screening
                         </span>
-                        <span class="wl-badge-pill" style="background: rgba(46, 204, 113, 0.15); color: {m_color};">
+                        <span class="wl-badge-pill {m_badge_cls}">
                             {mot_res.method}
                         </span>
                     </div>
                     <div style="font-size: 1.05rem; font-weight: 800; color: {m_color}; margin: 0.3rem 0;">
                         {m_status}
                     </div>
-                    <div style="display: flex; gap: 18px; font-size: 0.84rem; color: #A3B8AC; margin-top: 0.4rem;">
-                        <div>Motion Displacement: <b style="color: #F4F7F5;">{mot_res.motion_percentage}%</b></div>
-                        <div>Delta Shift: <b style="color: #F4F7F5;">{mot_res.mean_pixel_diff}</b></div>
-                        <div>Latency: <b style="color: #F4F7F5;">{mot_res.inference_time_ms} ms</b></div>
+                    <div style="display: flex; gap: 18px; font-size: 0.84rem; color: var(--text-secondary); margin-top: 0.4rem;">
+                        <div>Motion Displacement: <b style="color: var(--text-primary);">{mot_res.motion_percentage}%</b></div>
+                        <div>Delta Shift: <b style="color: var(--text-primary);">{mot_res.mean_pixel_diff}</b></div>
+                        <div>Latency: <b style="color: var(--text-primary);">{mot_res.inference_time_ms} ms</b></div>
                     </div>
                 </div>
                 """,
@@ -444,9 +447,9 @@ def render_image_analysis_view():
         if analysis_result["is_empty"]:
             st.markdown(
                 """
-                <div class="wl-card" style="border-left: 4px solid #E9C46A;">
-                    <h4 style="color: #E9C46A; margin: 0 0 0.4rem 0;">Stage-2 Classification Skipped</h4>
-                    <p style="color: #A3B8AC; font-size: 0.86rem; margin: 0 0 0.6rem 0; line-height: 1.5;">
+                <div class="wl-card" style="border-left: 4px solid var(--accent-gold);">
+                    <h4 style="color: var(--accent-gold); margin: 0 0 0.4rem 0;">Stage-2 Classification Skipped</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 0 0 0.6rem 0; line-height: 1.5;">
                         Frame screened out at Stage 1. By rejecting empty camera triggers before running the deep neural network,
                         WildLens eliminates 74.3% of compute cycles and saves researcher review fatigue.
                     </p>
@@ -463,22 +466,22 @@ def render_image_analysis_view():
             
             st.markdown(
                 f"""
-                <div class="wl-card" style="border-left: 4px solid #2ECC71; margin-bottom: 0.8rem;">
+                <div class="wl-card" style="border-left: 4px solid var(--accent-emerald); margin-bottom: 0.8rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 0.78rem; text-transform: uppercase; color: #A3B8AC; font-weight: 700;">
+                        <span style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-secondary); font-weight: 700;">
                             Stage-2 Species Classification
                         </span>
                         <span class="wl-badge-pill wl-badge-emerald">IUCN: {iucn}</span>
                     </div>
-                    <div style="font-size: 1.4rem; font-weight: 800; color: #F4F7F5; margin: 0.3rem 0;">
+                    <div style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin: 0.3rem 0;">
                         {top1_sp}
                     </div>
-                    <div style="font-size: 0.88rem; color: #74C69D; font-style: italic;">
+                    <div style="font-size: 0.88rem; color: var(--accent-mint); font-style: italic;">
                         {cls_res.scientific_name}
                     </div>
-                    <div style="display: flex; gap: 15px; font-size: 0.82rem; color: #A3B8AC; margin-top: 0.4rem;">
-                        <div>Confidence: <b style="color: #2ECC71;">{top1_conf * 100:.1f}%</b></div>
-                        <div>Architecture: <b style="color: #F4F7F5;">{cls_res.model_backend}</b></div>
+                    <div style="display: flex; gap: 15px; font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.4rem;">
+                        <div>Confidence: <b style="color: var(--accent-emerald);">{top1_conf * 100:.1f}%</b></div>
+                        <div>Architecture: <b style="color: var(--text-primary);">{cls_res.model_backend}</b></div>
                     </div>
                 </div>
                 """,
@@ -494,16 +497,16 @@ def render_image_analysis_view():
                 orientation="h",
                 text=top3_df["probability"].apply(lambda p: f"{p*100:.1f}%"),
                 color="probability",
-                color_continuous_scale=["#1B4D36", "#2ECC71"]
+                color_continuous_scale=[palette["scale_low"], palette["scale_high"]]
             )
             layout_top3 = get_plotly_layout("Top-3 Softmax Class Probabilities", height=200)
             layout_top3["yaxis"]["autorange"] = "reversed"
-            layout_top3["xaxis"]["range"] = [0, 1.05]
-            layout_top3["xaxis"]["title"] = "Confidence"
-            layout_top3["yaxis"]["title"] = ""
+            layout_top3["xaxis"]["range"] = [0, 1.22]
+            layout_top3["xaxis"]["title"]["text"] = "Confidence"
+            layout_top3["yaxis"]["title"]["text"] = ""
             fig_top3.update_layout(**layout_top3)
             fig_top3.update_coloraxes(showscale=False)
-            fig_top3.update_traces(textposition="outside", marker=dict(line=dict(color="#0A110D", width=1)))
+            fig_top3.update_traces(textposition="outside", marker=dict(line=dict(color=palette["marker_line"], width=1)))
             st.plotly_chart(fig_top3, width="stretch")
 
         # GROUND TRUTH COMPARISON ALERT

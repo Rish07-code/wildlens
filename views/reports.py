@@ -23,9 +23,9 @@ def render_reports_view(df: pd.DataFrame):
         <div class="wl-hero-banner">
             <span class="wl-badge-pill wl-badge-serengeti">Biodiversity Informatics • Darwin Core Standards</span>
             <h1 style="margin: 0.2rem 0 0.4rem 0; font-size: 2.1rem; font-weight: 800;">
-                Serengeti Conservation <span style="color: #2ECC71;">Reports & Data Export</span>
+                Serengeti Conservation <span style="color: var(--accent-emerald);">Reports & Data Export</span>
             </h1>
-            <p style="margin: 0; color: #A3B8AC; font-size: 0.94rem;">
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">
                 Generate executive conservation audit reports and export machine-readable observation archives
                 formatted according to international Darwin Core (DwC-A) biodiversity standards for GBIF.
             </p>
@@ -152,8 +152,8 @@ The Snapshot Serengeti monitoring network comprises **225 camera-trap stations**
         st.markdown(
             """
             <div class="wl-card" style="text-align: center;">
-                <h4 style="color: #2ECC71; margin-bottom: 0.3rem;">Darwin Core Archive (DwC)</h4>
-                <p style="font-size: 0.80rem; color: #A3B8AC;">
+                <h4 style="color: var(--accent-emerald); margin-bottom: 0.3rem;">Darwin Core Archive (DwC)</h4>
+                <p style="font-size: 0.80rem; color: var(--text-secondary);">
                     Standardized biodiversity format ready for direct submission to GBIF and conservation portals.
                 </p>
             </div>
@@ -175,8 +175,8 @@ The Snapshot Serengeti monitoring network comprises **225 camera-trap stations**
         st.markdown(
             """
             <div class="wl-card" style="text-align: center;">
-                <h4 style="color: #52B788; margin-bottom: 0.3rem;">Filtered Sighting Log (CSV)</h4>
-                <p style="font-size: 0.80rem; color: #A3B8AC;">
+                <h4 style="color: var(--accent-sage); margin-bottom: 0.3rem;">Filtered Sighting Log (CSV)</h4>
+                <p style="font-size: 0.80rem; color: var(--text-secondary);">
                     Active filtered dataset matching sidebar season, split, and survey parameters.
                 </p>
             </div>
@@ -203,8 +203,8 @@ The Snapshot Serengeti monitoring network comprises **225 camera-trap stations**
         st.markdown(
             """
             <div class="wl-card" style="text-align: center;">
-                <h4 style="color: #74C69D; margin-bottom: 0.3rem;">Executive Report (Markdown)</h4>
-                <p style="font-size: 0.80rem; color: #A3B8AC;">
+                <h4 style="color: var(--accent-mint); margin-bottom: 0.3rem;">Executive Report (Markdown)</h4>
+                <p style="font-size: 0.80rem; color: var(--text-secondary);">
                     Structured audit report formatted for university demonstration, grants, or publications.
                 </p>
             </div>

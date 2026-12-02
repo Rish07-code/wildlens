@@ -18,12 +18,15 @@ SERENGETI_DIR = DATA_DIR / "snapshot_serengeti"
 PROCESSED_SERENGETI_DIR = SERENGETI_DIR / "processed"
 RAW_SERENGETI_DIR = SERENGETI_DIR / "raw"
 
-# Scientific Visual Palette - Natural Forest & Savanna Conservation
-THEME_COLORS = {
+# Scientific Visual Palettes - Natural Forest & Savanna Conservation
+DARK_THEME_COLORS = {
+    "mode": "dark",
     "bg_main": "#0A110D",          # Deep charcoal green
+    "bg_sidebar": "#0E1612",       # Sidebar surface
     "bg_card": "#121A15",          # Elevated card background
     "bg_card_hover": "#17241C",    # Subtle card hover
     "bg_elevated": "#1C2B22",      # Highlight elements
+    "bg_inset": "rgba(14, 22, 18, 0.72)",
     "border_subtle": "rgba(82, 183, 136, 0.18)",
     "border_accent": "rgba(46, 204, 113, 0.40)",
     "emerald": "#2ECC71",          # Natural vibrant emerald
@@ -36,7 +39,52 @@ THEME_COLORS = {
     "text_primary": "#F4F7F5",     # Crisp warm off-white
     "text_secondary": "#A3B8AC",   # Readable secondary text
     "text_muted": "#6C8275",       # Metadata text
+    "chart_grid": "rgba(82, 183, 136, 0.10)",
+    "chart_zero": "rgba(82, 183, 136, 0.15)",
+    "hover_bg": "#1A2821",
+    "hover_text": "#F4F7F5",
+    "marker_line": "#0A110D",
+    "scale_low": "#1B4D36",
+    "scale_mid": "#162B1F",
+    "scale_high": "#2ECC71",
+    "cm_scale": ["#0A110D", "#162B1F", "#2ECC71"],
+    "cm_text": "#F4F7F5",
 }
+
+LIGHT_THEME_COLORS = {
+    "mode": "light",
+    "bg_main": "#F4F7F5",          # Soft botanical off-white
+    "bg_sidebar": "#EAF0EC",       # Subtle sage-tinted sidebar
+    "bg_card": "#FFFFFF",          # Crisp white elevated card
+    "bg_card_hover": "#F8FBF9",    # Soft hover tint
+    "bg_elevated": "#E1EDE6",      # Active pill / elevated fill
+    "bg_inset": "#EEF4F0",         # Inset telemetry blocks
+    "border_subtle": "rgba(27, 94, 58, 0.16)",
+    "border_accent": "rgba(25, 135, 84, 0.38)",
+    "emerald": "#198754",          # High-contrast conservation emerald
+    "sage": "#2D6A4F",             # Deep forest sage
+    "mint": "#1E7A52",             # Accessible botanical green
+    "savanna_gold": "#9A6700",     # Rich savanna ochre (readable on light bg)
+    "acacia_amber": "#C26A1B",     # Warm ochre amber
+    "alert_coral": "#D95D39",      # Crisp coral
+    "alert_crimson": "#C92A2A",    # Crisp crimson
+    "text_primary": "#112118",     # Deep forest ink
+    "text_secondary": "#3D5748",   # Slate forest green
+    "text_muted": "#5C7566",       # Muted metadata slate
+    "chart_grid": "rgba(27, 94, 58, 0.10)",
+    "chart_zero": "rgba(27, 94, 58, 0.18)",
+    "hover_bg": "#FFFFFF",
+    "hover_text": "#112118",
+    "marker_line": "#FFFFFF",
+    "scale_low": "#B7E4C7",
+    "scale_mid": "#74C69D",
+    "scale_high": "#198754",
+    "cm_scale": ["#EBF5EF", "#A7DEC0", "#52B788"],
+    "cm_text": "#112118",
+}
+
+# Preserve THEME_COLORS symbol for backward compatibility
+THEME_COLORS = DARK_THEME_COLORS
 
 # Standardized Plotly Conservation Colorway
 PLOTLY_THEME_COLORWAY = [
@@ -52,52 +100,88 @@ PLOTLY_THEME_COLORWAY = [
     "#B7E4C7",  # Pale Green
 ]
 
+PLOTLY_THEME_COLORWAY_LIGHT = [
+    "#198754",  # Conservation Emerald
+    "#2D6A4F",  # Deep Sage
+    "#D49A2A",  # Savanna Gold
+    "#40916C",  # Forest Mint
+    "#D95D39",  # Terra Cotta
+    "#2A9D8F",  # Deep Teal
+    "#457B9D",  # Steel Blue
+    "#C26A1B",  # Amber
+    "#52B788",  # Soft Sage
+    "#1B4332",  # Pine Green
+]
+
+
+def get_theme_mode() -> str:
+    """Returns active UI theme ('dark' or 'light') from Streamlit session state."""
+    try:
+        import streamlit as st
+        return "light" if st.session_state.get("theme_mode", "dark") == "light" else "dark"
+    except Exception:
+        return "dark"
+
+
+def get_active_theme_colors() -> Dict[str, Any]:
+    """Returns active color palette dict based on current session theme."""
+    return LIGHT_THEME_COLORS if get_theme_mode() == "light" else DARK_THEME_COLORS
+
 
 def get_plotly_layout(title: str = "", height: int = 400) -> Dict[str, Any]:
     """
-    Standardized Plotly dark-conservation layout.
+    Standardized Plotly conservation layout synchronized with active theme.
     Safely initializes coloraxis to prevent KeyError exceptions.
     """
+    palette = get_active_theme_colors()
+    is_light = palette["mode"] == "light"
+    colorway = PLOTLY_THEME_COLORWAY_LIGHT if is_light else PLOTLY_THEME_COLORWAY
     return {
+        "template": "plotly_white" if is_light else "plotly_dark",
         "title": {
             "text": f"<b>{title}</b>" if title else "",
-            "font": {"family": "Plus Jakarta Sans, -apple-system, sans-serif", "size": 15, "color": THEME_COLORS["text_primary"]},
+            "font": {"family": "Plus Jakarta Sans, -apple-system, sans-serif", "size": 14, "color": palette["text_primary"]},
             "x": 0.02,
             "xanchor": "left"
         },
-        "paper_bgcolor": THEME_COLORS["bg_card"],
-        "plot_bgcolor": THEME_COLORS["bg_card"],
-        "font": {"family": "Plus Jakarta Sans, -apple-system, sans-serif", "color": THEME_COLORS["text_secondary"], "size": 12},
-        "colorway": PLOTLY_THEME_COLORWAY,
+        "paper_bgcolor": palette["bg_card"],
+        "plot_bgcolor": palette["bg_card"],
+        "font": {"family": "Plus Jakarta Sans, -apple-system, sans-serif", "color": palette["text_secondary"], "size": 12},
+        "colorway": colorway,
         "height": height,
-        "margin": {"l": 55, "r": 35, "t": 55, "b": 45},
+        "margin": {"l": 55, "r": 28, "t": 64, "b": 48},
         "xaxis": {
-            "gridcolor": "rgba(82, 183, 136, 0.10)",
-            "zerolinecolor": "rgba(82, 183, 136, 0.15)",
-            "tickfont": {"color": THEME_COLORS["text_muted"], "size": 11}
+            "automargin": True,
+            "gridcolor": palette["chart_grid"],
+            "zerolinecolor": palette["chart_zero"],
+            "tickfont": {"color": palette["text_muted"], "size": 11},
+            "title": {"font": {"color": palette["text_secondary"], "size": 12}},
         },
         "yaxis": {
-            "gridcolor": "rgba(82, 183, 136, 0.10)",
-            "zerolinecolor": "rgba(82, 183, 136, 0.15)",
-            "tickfont": {"color": THEME_COLORS["text_muted"], "size": 11}
+            "automargin": True,
+            "gridcolor": palette["chart_grid"],
+            "zerolinecolor": palette["chart_zero"],
+            "tickfont": {"color": palette["text_muted"], "size": 11},
+            "title": {"font": {"color": palette["text_secondary"], "size": 12}},
         },
         "legend": {
             "orientation": "h",
             "yanchor": "bottom",
-            "y": 1.02,
+            "y": 1.01,
             "xanchor": "right",
             "x": 1,
-            "font": {"color": THEME_COLORS["text_secondary"], "size": 11}
+            "title": {"text": ""},
+            "font": {"color": palette["text_secondary"], "size": 11}
         },
         "hoverlabel": {
-            "bgcolor": "#1A2821",
-            "bordercolor": THEME_COLORS["emerald"],
-            "font": {"family": "Plus Jakarta Sans, sans-serif", "color": "#F4F7F5"}
+            "bgcolor": palette["hover_bg"],
+            "bordercolor": palette["emerald"],
+            "font": {"family": "Plus Jakarta Sans, sans-serif", "color": palette["hover_text"]}
         },
         # Safe default coloraxis configuration prevents KeyError: 'coloraxis'
         "coloraxis": {
             "showscale": False,
-            "colorbar": {"tickfont": {"color": THEME_COLORS["text_secondary"]}}
+            "colorbar": {"tickfont": {"color": palette["text_secondary"]}}
         }
     }
 

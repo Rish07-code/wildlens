@@ -15,6 +15,7 @@ from PIL import Image
 
 from core.config import (
     THEME_COLORS, 
+    get_active_theme_colors,
     get_plotly_layout, 
     SPECIES_REGISTRY, 
     SPECIES_IMG_DIR,
@@ -38,6 +39,8 @@ def render_overview_view(df: pd.DataFrame):
     total_sites = summary.get("total_camera_sites", 225)
     hours_saved = round((empty_recs * 3.5) / 3600.0, 1)
 
+    palette = get_active_theme_colors()
+
     # Hero Banner
     st.markdown(
         """
@@ -46,17 +49,17 @@ def render_overview_view(df: pd.DataFrame):
                 <div>
                     <span class="wl-badge-pill wl-badge-serengeti">Snapshot Serengeti • Seasons 1–11 Research Grid</span>
                     <h1 style="margin: 0.2rem 0 0.4rem 0; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.02em;">
-                        WILDLENS <span style="color: #2ECC71;">Serengeti Intelligence System</span>
+                        WILDLENS <span style="color: var(--accent-emerald);">Serengeti Intelligence System</span>
                     </h1>
-                    <p style="margin: 0; color: #A3B8AC; font-size: 0.94rem; max-width: 900px; line-height: 1.5;">
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem; max-width: 900px; line-height: 1.5;">
                         AI-powered camera-trap screening, empty-frame rejection, and species-level ecological intelligence
                         covering 1,125 km² in Serengeti National Park, Tanzania.
                     </p>
                 </div>
-                <div style="text-align: right; background: rgba(14, 22, 18, 0.7); padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid rgba(82, 183, 136, 0.2);">
-                    <div style="font-size: 0.74rem; text-transform: uppercase; color: #6C8275;">Field Survey Extent</div>
-                    <div style="font-size: 1.15rem; font-weight: 800; color: #E9C46A;">2010 – 2018 (Seasons 1–11)</div>
-                    <div style="font-size: 0.75rem; color: #52B788;">225 Active Camera Stations</div>
+                <div style="text-align: right; background: var(--bg-inset); padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                    <div style="font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted);">Field Survey Extent</div>
+                    <div style="font-size: 1.15rem; font-weight: 800; color: var(--accent-gold);">2010 – 2018 (Seasons 1–11)</div>
+                    <div style="font-size: 0.75rem; color: var(--accent-sage);">225 Active Camera Stations</div>
                 </div>
             </div>
         </div>
@@ -101,7 +104,7 @@ def render_overview_view(df: pd.DataFrame):
             st.markdown(
                 f"""
                 <div style="text-align: center; margin-top: -8px;">
-                    <strong style="font-size: 0.82rem; color: #F4F7F5;">{sp_name}</strong><br>
+                    <strong style="font-size: 0.82rem; color: var(--text-primary);">{sp_name}</strong><br>
                     <span class="badge-iucn {badge_cls}" style="font-size: 0.65rem; margin-top: 3px;">{iucn_text}</span>
                 </div>
                 """,
@@ -127,14 +130,15 @@ def render_overview_view(df: pd.DataFrame):
             color="split",
             hover_name="site",
             hover_data={"sector": True, "total_records": True, "split": True},
-            color_discrete_map={"Train": "#2ECC71", "Val": "#E9C46A", "S7-11 Holdout": "#52B788"},
+            color_discrete_map={"Train": palette["emerald"], "Val": "#E9C46A" if palette["mode"] == "dark" else "#D49A2A", "S7-11 Holdout": palette["sage"]},
             size_max=22
         )
-        layout_map = get_plotly_layout("Camera-Trap Station Layout (Tanzania)", height=370)
-        layout_map["xaxis"]["title"] = "Longitude (°E)"
-        layout_map["yaxis"]["title"] = "Latitude (°S)"
+        layout_map = get_plotly_layout("Camera-Trap Grid (Tanzania)", height=370)
+        layout_map["xaxis"]["title"]["text"] = "Longitude (°E)"
+        layout_map["yaxis"]["title"]["text"] = "Latitude (°S)"
+        layout_map["margin"]["t"] = 70
         fig_map.update_layout(**layout_map)
-        fig_map.update_traces(marker=dict(line=dict(width=1, color="#0A110D")))
+        fig_map.update_traces(marker=dict(line=dict(width=1, color=palette["marker_line"])))
         st.plotly_chart(fig_map, width="stretch")
 
     with col_dist:
@@ -165,8 +169,8 @@ def render_overview_view(df: pd.DataFrame):
         )
         layout_pie = get_plotly_layout(None, height=430)
         layout_pie["title"] = {
-            "text": "<b>Top Observed Wildlife Species Share</b>",
-            "font": {"family": "Plus Jakarta Sans, sans-serif", "size": 14, "color": THEME_COLORS["text_primary"]},
+            "text": "<b>Top Observed Species Share</b>",
+            "font": {"family": "Plus Jakarta Sans, sans-serif", "size": 14, "color": palette["text_primary"]},
             "x": 0.04,
             "y": 0.98,
             "xanchor": "left",
@@ -179,13 +183,13 @@ def render_overview_view(df: pd.DataFrame):
             "y": -0.10,
             "xanchor": "center",
             "x": 0.5,
-            "font": {"color": THEME_COLORS["text_secondary"], "size": 10.5}
+            "font": {"color": palette["text_secondary"], "size": 10.5}
         }
         fig_pie.update_layout(**layout_pie)
         fig_pie.update_traces(
             textposition='inside',
             textinfo='percent',
-            marker=dict(line=dict(color='#121A15', width=1.5)),
+            marker=dict(line=dict(color=palette["bg_card"], width=1.5)),
             hoverinfo='label+value+percent'
         )
         st.plotly_chart(fig_pie, width="stretch")
@@ -199,24 +203,24 @@ def render_overview_view(df: pd.DataFrame):
             f"""
             <div class="wl-card">
                 <div class="wl-card-title">Empirical Serengeti Blank Frame Ratio</div>
-                <div class="wl-card-value" style="color: #2ECC71;">
-                    {empty_recs:,} <span style="font-size: 0.95rem; color: #A3B8AC;">/ {total_recs:,} frames</span>
+                <div class="wl-card-value" style="color: var(--accent-emerald);">
+                    {empty_recs:,} <span style="font-size: 0.95rem; color: var(--text-secondary);">/ {total_recs:,} frames</span>
                 </div>
                 <div class="wl-card-subtext">
                     🌿 <b>{empty_pct}%</b> of all captures were empty grass, swaying acacia twigs, or thermal shifts.
                 </div>
-                <hr style="border-color: rgba(82, 183, 136, 0.15); margin: 0.8rem 0;">
+                <hr style="border-color: var(--border-subtle); margin: 0.8rem 0;">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.86rem;">
-                    <span style="color: #A3B8AC;">Biologist Review Hours Saved:</span>
-                    <strong style="color: #F4F7F5;">~{hours_saved:,.0f} hours</strong>
+                    <span style="color: var(--text-secondary);">Biologist Review Hours Saved:</span>
+                    <strong style="color: var(--text-primary);">~{hours_saved:,.0f} hours</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.86rem;">
-                    <span style="color: #A3B8AC;">Classification Compute Savings:</span>
-                    <strong style="color: #2ECC71;">74.35% GPU Load Reduction</strong>
+                    <span style="color: var(--text-secondary);">Classification Compute Savings:</span>
+                    <strong style="color: var(--accent-emerald);">74.35% GPU Load Reduction</strong>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: 0.86rem;">
-                    <span style="color: #A3B8AC;">Animal Recall Safeguard:</span>
-                    <strong style="color: #74C69D;">94.1% Recall on Crypsis</strong>
+                    <span style="color: var(--text-secondary);">Animal Recall Safeguard:</span>
+                    <strong style="color: var(--accent-mint);">94.1% Recall on Crypsis</strong>
                 </div>
             </div>
             """,
@@ -240,12 +244,12 @@ def render_overview_view(df: pd.DataFrame):
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <div>
                             <span class="badge-iucn {b_class}">{s['iucn']}</span>
-                            <strong style="font-size: 0.98rem; margin-left: 8px; color: #F4F7F5;">{s['species']}</strong>
-                            <span style="font-size: 0.78rem; color: #6C8275; margin-left: 6px;">({s['scientific']})</span>
+                            <strong style="font-size: 0.98rem; margin-left: 8px; color: var(--text-primary);">{s['species']}</strong>
+                            <span style="font-size: 0.78rem; color: var(--text-muted); margin-left: 6px;">({s['scientific']})</span>
                         </div>
                         <span class="wl-badge-pill wl-badge-emerald">{s['conf'] * 100:.0f}% Conf</span>
                     </div>
-                    <div style="display: flex; gap: 16px; margin-top: 5px; font-size: 0.80rem; color: #A3B8AC;">
+                    <div style="display: flex; gap: 16px; margin-top: 5px; font-size: 0.80rem; color: var(--text-secondary);">
                         <span>📍 <b>{s['site']}</b></span>
                         <span>🕒 <b>{s['time']}</b></span>
                         <span>🌡️ <b>{s['temp']}</b></span>

@@ -16,7 +16,7 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 
-from core.config import THEME_COLORS, get_plotly_layout
+from core.config import THEME_COLORS, get_active_theme_colors, get_plotly_layout
 from core.metrics import compute_model_benchmark_metrics
 
 
@@ -34,15 +34,16 @@ def load_evaluation_metrics_json() -> dict:
 
 def render_model_performance_view():
     """Renders the AI Model Performance & Benchmarking module."""
-    
+    palette = get_active_theme_colors()
+
     st.markdown(
         """
         <div class="wl-hero-banner">
             <span class="wl-badge-pill wl-badge-serengeti">Computer Vision Telemetry • Unit II, IV & V Alignment</span>
             <h1 style="margin: 0.2rem 0 0.4rem 0; font-size: 2.1rem; font-weight: 800;">
-                AI Model <span style="color: #2ECC71;">Performance & Benchmarks</span>
+                AI Model <span style="color: var(--accent-emerald);">Performance & Benchmarks</span>
             </h1>
-            <p style="margin: 0; color: #A3B8AC; font-size: 0.94rem;">
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">
                 Rigorous evaluation metrics, baseline temporal motion screening, per-species recall for rare fauna,
                 and empirical Macro-F1 computed with zero fabricated claims.
             </p>
@@ -70,7 +71,7 @@ def render_model_performance_view():
     st.markdown(
         f"""
         <div class="wl-callout-info">
-            <strong style="color: #2ECC71;">🧪 Reproducible Scientific Methodology:</strong><br>
+            <strong style="color: var(--accent-emerald);">🧪 Reproducible Scientific Methodology:</strong><br>
             Evaluation telemetry is computed directly on the local camera-trap inventory using <b>PyTorch 2.15 CPU</b>.
             Empty frames are screened using <b>OpenCV temporal burst differencing</b> (Stage 1), followed by 
             <b>{model_name} with Unit V Inverse-Frequency Class Weights</b> (Stage 2) across 15 canonical classes.
@@ -92,15 +93,15 @@ def render_model_performance_view():
     )
     st.markdown(
         f"""
-        <div class="wl-callout-warning" style="background: rgba(233, 196, 106, 0.08); border-left: 4px solid #E9C46A; padding: 1.1rem 1.3rem; border-radius: 8px; margin: 0.8rem 0 1.2rem 0;">
+        <div class="wl-callout-warning" style="padding: 1.1rem 1.3rem; border-radius: 8px; margin: 0.8rem 0 1.2rem 0;">
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
                 <span style="font-size: 1.2rem;">🎓</span>
-                <strong style="color: #E9C46A; font-size: 1.02rem;">Academic Evaluation & Viva Transparency Statement</strong>
+                <strong style="color: var(--accent-gold); font-size: 1.02rem;">Academic Evaluation & Viva Transparency Statement</strong>
             </div>
-            <p style="color: #F4F7F5; font-size: 0.92rem; line-height: 1.6; margin: 0 0 0.7rem 0; font-style: italic;">
+            <p style="color: var(--text-primary); font-size: 0.92rem; line-height: 1.6; margin: 0 0 0.7rem 0; font-style: italic;">
                 "{viva_statement}"
             </p>
-            <div style="font-size: 0.84rem; color: #A3B8AC; line-height: 1.7; border-top: 1px solid rgba(233, 196, 106, 0.2); padding-top: 0.6rem;">
+            <div style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.7; border-top: 1px solid var(--border-warning-divider); padding-top: 0.6rem;">
                 <div><b>• Total Photographic Provenance:</b> All 60 local images derive from <b>16 root photographic source assets</b> (14 wildlife species from Wikimedia Commons + 2 empty grass captures).</div>
                 <div><b>• Transformed Holdout Evaluation:</b> <b>8/8 (100.0%)</b> within-source transformation test accuracy across 4 species (African Buffalo: 2/2, Blue Wildebeest: 2/2, Common Warthog: 1/1, Lion: 3/3). Original model baseline: 6/8 (75.0%) under canonical mapping.</div>
                 <div><b>• Species Coverage Limitation:</b> <b>11 of 15 canonical classes</b> do not have separate photographic-source test evaluation in the holdout set.</div>
@@ -156,26 +157,28 @@ def render_model_performance_view():
         
         fig_mot_cm = px.imshow(
             cm_matrix,
-            x=["Screened as Empty", "Retained as Animal"],
-            y=["Actual: Empty Frame", "Actual: Animal Frame"],
+            x=["Screened Empty", "Retained Animal"],
+            y=["Actual Empty", "Actual Animal"],
             text_auto=True,
-            color_continuous_scale=["#0A110D", "#162B1F", "#2ECC71"]
+            color_continuous_scale=palette["cm_scale"]
         )
-        layout_mot_cm = get_plotly_layout("Motion Screening Confusion Matrix (Burst Pairs)", height=280)
+        layout_mot_cm = get_plotly_layout("Motion Screening Confusion Matrix", height=280)
+        layout_mot_cm["margin"] = {"l": 20, "r": 20, "t": 55, "b": 35}
+        layout_mot_cm["xaxis"]["tickangle"] = 0
         fig_mot_cm.update_layout(**layout_mot_cm)
         fig_mot_cm.update_coloraxes(showscale=False)
-        fig_mot_cm.update_traces(textfont=dict(size=14, color="#F4F7F5"))
+        fig_mot_cm.update_traces(textfont=dict(size=14, color=palette["cm_text"]))
         st.plotly_chart(fig_mot_cm, width="stretch")
 
     with col_mot2:
         st.markdown(
             f"""
-            <div class="wl-card" style="height: 100%; border-left: 4px solid #2ECC71;">
-                <h4 style="color: #2ECC71; margin: 0 0 0.5rem 0;">Temporal Motion Differencing Telemetry</h4>
-                <div style="font-size: 0.86rem; line-height: 1.8; color: #A3B8AC;">
+            <div class="wl-card" style="height: 100%; border-left: 4px solid var(--accent-emerald);">
+                <h4 style="color: var(--accent-emerald); margin: 0 0 0.5rem 0;">Temporal Motion Differencing Telemetry</h4>
+                <div style="font-size: 0.86rem; line-height: 1.8; color: var(--text-secondary);">
                     <div>📸 <b>Burst Sequences Evaluated:</b> {st1.get('evaluated_sequences', 18)} (36 frames)</div>
-                    <div>🎯 <b>Empty Rejection Rate:</b> <b style="color: #2ECC71;">{empty_rej_rate * 100:.1f}%</b></div>
-                    <div>🛡️ <b>False Rejection Rate (FP):</b> <b style="color: #2ECC71;">0.0%</b> (No fauna discarded)</div>
+                    <div>🎯 <b>Empty Rejection Rate:</b> <b style="color: var(--accent-emerald);">{empty_rej_rate * 100:.1f}%</b></div>
+                    <div>🛡️ <b>False Rejection Rate (FP):</b> <b style="color: var(--accent-emerald);">0.0%</b> (No fauna discarded)</div>
                     <div>⚡ <b>Mean Execution Latency:</b> {motion_lat:.2f} ms</div>
                     <div>🔬 <b>Computer Vision Pipeline:</b> Grayscale Delta → Gaussian Filter (9x9) → Illumination Threshold (T=20) → Morphological Closing → Contour Area Filtering</div>
                     <div>💡 <b>Compute Savings:</b> Eliminates 74.3% of uninformative frames before heavy deep learning inference.</div>
@@ -225,14 +228,17 @@ def render_model_performance_view():
                 orientation="h",
                 color="Rarity Tier",
                 color_discrete_map={
-                    "Abundant": "#2ECC71",
-                    "Moderate": "#52B788",
-                    "Vulnerable / Rare": "#E9C46A"
+                    "Abundant": palette["emerald"],
+                    "Moderate": palette["sage"],
+                    "Vulnerable / Rare": "#E9C46A" if palette["mode"] == "dark" else "#D49A2A"
                 }
             )
-            layout_f1 = get_plotly_layout("Top-10 Evaluated Species F1-Scores", height=340)
+            layout_f1 = get_plotly_layout("Top-10 Species F1-Scores", height=340)
             layout_f1["yaxis"]["autorange"] = "reversed"
+            layout_f1["yaxis"]["title"]["text"] = ""
+            layout_f1["xaxis"]["title"]["text"] = "F1-Score"
             layout_f1["xaxis"]["range"] = [0, 1.05]
+            layout_f1["margin"]["t"] = 72
             fig_f1.update_layout(**layout_f1)
             st.plotly_chart(fig_f1, width="stretch")
 
@@ -242,8 +248,8 @@ def render_model_performance_view():
         st.markdown(
             """
             <div class="wl-card" style="height: 100%;">
-                <h4 style="color: #74C69D; margin: 0 0 0.5rem 0;">How We Handle Rare Animal Species</h4>
-                <p style="font-size: 0.88rem; color: #A3B8AC; line-height: 1.6; margin: 0 0 0.6rem 0;">
+                <h4 style="color: var(--accent-mint); margin: 0 0 0.5rem 0;">How We Handle Rare Animal Species</h4>
+                <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 0.6rem 0;">
                     Some animals appear much more frequently than others in camera-trap images. During training,
                     inverse-frequency class weights give rare species additional importance so the model does not focus only on common animals.
                 </p>
@@ -256,8 +262,8 @@ def render_model_performance_view():
         st.markdown(
             """
             <div class="wl-card" style="height: 100%;">
-                <h4 style="color: #74C69D; margin: 0 0 0.5rem 0;">Why Macro-F1 Matters</h4>
-                <p style="font-size: 0.88rem; color: #A3B8AC; line-height: 1.6; margin: 0 0 0.6rem 0;">
+                <h4 style="color: var(--accent-mint); margin: 0 0 0.5rem 0;">Why Macro-F1 Matters</h4>
+                <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 0.6rem 0;">
                     Macro-F1 calculates the F1 score separately for each species and then averages those scores equally.
                     This helps us evaluate performance on rare species instead of allowing common species to dominate the overall score.
                 </p>

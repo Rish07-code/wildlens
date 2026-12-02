@@ -11,22 +11,23 @@ import pandas as pd
 import plotly.express as px
 from pathlib import Path
 
-from core.config import SPECIES_REGISTRY, THEME_COLORS, get_plotly_layout, SPECIES_IMG_DIR
+from core.config import SPECIES_REGISTRY, THEME_COLORS, get_active_theme_colors, get_plotly_layout, SPECIES_IMG_DIR
 from core.metrics import calculate_relative_abundance_index
 from data.loaders.serengeti_loader import load_serengeti_sample, load_serengeti_catalog
 
 
 def render_species_explorer_view(df: pd.DataFrame):
     """Renders the African Wildlife Species Explorer & Taxonomic Field Guide."""
-    
+    palette = get_active_theme_colors()
+
     st.markdown(
         """
         <div class="wl-hero-banner">
             <span class="wl-badge-pill wl-badge-serengeti">Serengeti Field Guide • Taxonomy & Ecology</span>
             <h1 style="margin: 0.2rem 0 0.4rem 0; font-size: 2.1rem; font-weight: 800;">
-                Serengeti Wildlife <span style="color: #2ECC71;">Species Explorer</span>
+                Serengeti Wildlife <span style="color: var(--accent-emerald);">Species Explorer</span>
             </h1>
-            <p style="margin: 0; color: #A3B8AC; font-size: 0.94rem;">
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">
                 Taxonomic classification, IUCN conservation status, behavioral statistics,
                 and empirical camera-trap observation frequencies across the Serengeti ecosystem.
             </p>
@@ -72,28 +73,28 @@ def render_species_explorer_view(df: pd.DataFrame):
     with col_details:
         st.markdown(
             f"""
-            <div class="wl-card" style="border-left: 4px solid #2ECC71; height: 100%;">
+            <div class="wl-card" style="border-left: 4px solid var(--accent-emerald); height: 100%;">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;">
                     <div>
                         <span class="badge-iucn {b_class}" style="font-size: 0.80rem; padding: 3px 10px;">IUCN: {profile['iucn_status']} ({iucn_tag})</span>
                         <span class="wl-badge-pill wl-badge-emerald" style="margin-left: 6px;">{profile['trophic_level']}</span>
-                        <h2 style="margin: 0.3rem 0 0.1rem 0; font-size: 1.8rem; font-weight: 800; color: #F4F7F5;">{selected_species}</h2>
-                        <div style="font-size: 1.0rem; font-style: italic; color: #52B788; margin-bottom: 0.5rem;">{profile['scientific_name']}</div>
+                        <h2 style="margin: 0.3rem 0 0.1rem 0; font-size: 1.8rem; font-weight: 800; color: var(--text-primary);">{selected_species}</h2>
+                        <div style="font-size: 1.0rem; font-style: italic; color: var(--accent-sage); margin-bottom: 0.5rem;">{profile['scientific_name']}</div>
                     </div>
-                    <div style="text-align: right; background: rgba(14, 22, 18, 0.6); padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid rgba(82, 183, 136, 0.2);">
-                        <div style="font-size: 0.72rem; text-transform: uppercase; color: #6C8275;">Relative Abundance (RAI)</div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: #2ECC71;">{rai_value_display}</div>
-                        <div style="font-size: 0.72rem; color: #A3B8AC;">{rai_subtext}</div>
+                    <div style="text-align: right; background: var(--bg-inset); padding: 0.6rem 1rem; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                        <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted);">Relative Abundance (RAI)</div>
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-emerald);">{rai_value_display}</div>
+                        <div style="font-size: 0.72rem; color: var(--text-secondary);">{rai_subtext}</div>
                     </div>
                 </div>
-                <p style="color: #A3B8AC; font-size: 0.90rem; line-height: 1.5; margin: 0.6rem 0;">
+                <p style="color: var(--text-secondary); font-size: 0.90rem; line-height: 1.5; margin: 0.6rem 0;">
                     {profile['description']}
                 </p>
-                <div style="display: flex; gap: 18px; flex-wrap: wrap; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid rgba(82, 183, 136, 0.12); font-size: 0.84rem;">
-                    <div>🕒 <b>Activity Pattern:</b> <span style="color: #F4F7F5;">{profile['activity_pattern']}</span></div>
-                    <div>⚖️ <b>Typical Body Mass:</b> <span style="color: #F4F7F5;">{profile['typical_weight_kg']} kg</span></div>
-                    <div>🗺️ <b>Home Range:</b> <span style="color: #F4F7F5;">{profile['home_range_km2']}</span></div>
-                    <div>🛡️ <b>Priority:</b> <span style="color: #2ECC71;">{profile['conservation_priority']}</span></div>
+                <div style="display: flex; gap: 18px; flex-wrap: wrap; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--border-subtle); font-size: 0.84rem; color: var(--text-secondary);">
+                    <div>🕒 <b>Activity Pattern:</b> <span style="color: var(--text-primary);">{profile['activity_pattern']}</span></div>
+                    <div>⚖️ <b>Typical Body Mass:</b> <span style="color: var(--text-primary);">{profile['typical_weight_kg']} kg</span></div>
+                    <div>🗺️ <b>Home Range:</b> <span style="color: var(--text-primary);">{profile['home_range_km2']}</span></div>
+                    <div>🛡️ <b>Priority:</b> <span style="color: var(--accent-emerald);">{profile['conservation_priority']}</span></div>
                 </div>
             </div>
             """,
@@ -121,7 +122,7 @@ def render_species_explorer_view(df: pd.DataFrame):
                 y="Camera Site",
                 orientation="h",
                 color="Detections",
-                color_continuous_scale=["#1B4D36", "#2ECC71"]
+                color_continuous_scale=[palette["scale_low"], palette["scale_high"]]
             )
             layout_stn = get_plotly_layout(f"Top Camera Sites for {selected_species} (N={len(sample_df):,})", height=300)
             layout_stn["yaxis"]["autorange"] = "reversed"
@@ -131,9 +132,9 @@ def render_species_explorer_view(df: pd.DataFrame):
         else:
             st.markdown(
                 f"""
-                <div class="wl-card" style="border-left: 4px solid #E9C46A; padding: 1.2rem;">
-                    <h5 style="color: #E9C46A; margin: 0 0 0.3rem 0;">No Station Detections in Current Sample</h5>
-                    <p style="color: #A3B8AC; font-size: 0.84rem; margin: 0;">
+                <div class="wl-card" style="border-left: 4px solid var(--accent-gold); padding: 1.2rem;">
+                    <h5 style="color: var(--accent-gold); margin: 0 0 0.3rem 0;">No Station Detections in Current Sample</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.84rem; margin: 0;">
                         No camera-trap triggers found for <b>{selected_species}</b> in the active sample split.
                         Select a more abundant species (e.g. Blue Wildebeest, Plains Zebra, Lion, Cheetah) to view spatial encounter hotspots.
                     </p>
@@ -166,10 +167,11 @@ def render_species_explorer_view(df: pd.DataFrame):
                 y="Percentage",
                 color="Behavior",
                 text=b_df["Percentage"].apply(lambda p: f"{p:.1f}%"),
-                color_discrete_sequence=["#2ECC71", "#52B788", "#E9C46A", "#74C69D"]
+                color_discrete_sequence=get_plotly_layout()["colorway"][:4]
             )
             layout_beh = get_plotly_layout(f"Measured Behavioral Consensus (N={len(sample_df):,})", height=300)
-            layout_beh["yaxis"]["title"] = "Consensus Score (%)"
+            layout_beh["yaxis"]["title"]["text"] = "Consensus Score (%)"
+            layout_beh["xaxis"]["title"]["text"] = ""
             fig_beh.update_layout(**layout_beh)
             fig_beh.update_traces(textposition="outside")
             st.plotly_chart(fig_beh, width="stretch")
@@ -181,9 +183,9 @@ def render_species_explorer_view(df: pd.DataFrame):
         else:
             st.markdown(
                 f"""
-                <div class="wl-card" style="border-left: 4px solid #52B788; padding: 1.2rem;">
-                    <h5 style="color: #52B788; margin: 0 0 0.3rem 0;">No Measured Behavior Records</h5>
-                    <p style="color: #A3B8AC; font-size: 0.84rem; margin: 0;">
+                <div class="wl-card" style="border-left: 4px solid var(--accent-sage); padding: 1.2rem;">
+                    <h5 style="color: var(--accent-sage); margin: 0 0 0.3rem 0;">No Measured Behavior Records</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.84rem; margin: 0;">
                         No behavioral annotation consensus records exist for <b>{selected_species}</b> under current filters.
                     </p>
                 </div>
@@ -208,14 +210,14 @@ def render_species_explorer_view(df: pd.DataFrame):
                 f"""
                 <div class="wl-card" style="margin-bottom: 0.8rem; padding: 0.95rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <strong style="color: #F4F7F5; font-size: 0.92rem;">{sp_name}</strong>
+                        <strong style="color: var(--text-primary); font-size: 0.92rem;">{sp_name}</strong>
                         <span class="badge-iucn {b_cls}">{s_tag}</span>
                     </div>
-                    <div style="font-size: 0.78rem; font-style: italic; color: #52B788; margin-bottom: 0.35rem;">{sp_data['scientific_name']}</div>
-                    <div style="font-size: 0.80rem; color: #A3B8AC; margin-bottom: 0.35rem;">
+                    <div style="font-size: 0.78rem; font-style: italic; color: var(--accent-sage); margin-bottom: 0.35rem;">{sp_data['scientific_name']}</div>
+                    <div style="font-size: 0.80rem; color: var(--text-secondary); margin-bottom: 0.35rem;">
                         <b>Guild:</b> {sp_data['trophic_level']}
                     </div>
-                    <div style="font-size: 0.78rem; color: #6C8275;">
+                    <div style="font-size: 0.78rem; color: var(--text-muted);">
                         <b>Diel Rhythm:</b> {sp_data['activity_pattern']}
                     </div>
                 </div>

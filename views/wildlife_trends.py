@@ -11,21 +11,22 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 
-from core.config import THEME_COLORS, get_plotly_layout, SPECIES_REGISTRY, canonicalize_species_name
+from core.config import THEME_COLORS, get_active_theme_colors, get_plotly_layout, SPECIES_REGISTRY, canonicalize_species_name
 from data.loaders.serengeti_loader import load_serengeti_sample, load_serengeti_summary
 
 
 def render_wildlife_trends_view(df: pd.DataFrame):
     """Renders the Wildlife Trends & Ecological Dynamics module."""
-    
+    palette = get_active_theme_colors()
+
     st.markdown(
         """
         <div class="wl-hero-banner">
             <span class="wl-badge-pill wl-badge-serengeti">Macro-Ecological Dynamics • Seasons 1–11</span>
             <h1 style="margin: 0.2rem 0 0.4rem 0; font-size: 2.1rem; font-weight: 800;">
-                Serengeti Wildlife <span style="color: #2ECC71;">Seasonal Trends & Movement</span>
+                Serengeti Wildlife <span style="color: var(--accent-emerald);">Seasonal Trends & Movement</span>
             </h1>
-            <p style="margin: 0; color: #A3B8AC; font-size: 0.94rem;">
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">
                 Tracking seasonal camera-trap detection waves of migratory ungulates, multi-season carnivore occupancy,
                 and pastoralist cattle incursions across protected boundaries.
             </p>
@@ -68,7 +69,7 @@ def render_wildlife_trends_view(df: pd.DataFrame):
         sample_df["species"] = sample_df["species"].apply(canonicalize_species_name)
 
     # Multi-Season Detection Trends
-    st.markdown(f"### 📈 Seasonal Trajectories & Encounter Rates — <span style='font-size: 0.95rem; color: #74C69D;'>{scope_caption}</span>", unsafe_allow_html=True)
+    st.markdown(f"### 📈 Seasonal Trajectories & Encounter Rates — <span style='font-size: 0.95rem; color: var(--accent-mint);'>{scope_caption}</span>", unsafe_allow_html=True)
     st.caption("Empirical camera-trap detection frequency reflecting rainfall, forage availability, and seasonal habitat occupancy.")
 
     has_data = False
@@ -108,8 +109,8 @@ def render_wildlife_trends_view(df: pd.DataFrame):
                 color_discrete_sequence=get_plotly_layout()["colorway"]
             )
             layout_trend = get_plotly_layout("Species Detection Trends Across Survey Timeline", height=370)
-            layout_trend["xaxis"]["title"] = x_title
-            layout_trend["yaxis"]["title"] = "Independent Detections"
+            layout_trend["xaxis"]["title"]["text"] = x_title
+            layout_trend["yaxis"]["title"]["text"] = "Independent Detections"
             fig_trend.update_layout(**layout_trend)
             fig_trend.update_traces(line=dict(width=2.5), marker=dict(size=7))
             st.plotly_chart(fig_trend, width="stretch")
@@ -133,13 +134,13 @@ def render_wildlife_trends_view(df: pd.DataFrame):
         top_suggestions = ", ".join([f"<b>{sp}</b> ({count:,} sightings)" for sp, count in top_species_series.items()])
         st.markdown(
             f"""
-            <div class="wl-card" style="border-left: 4px solid #E9C46A; padding: 1.5rem; text-align: center;">
-                <h4 style="color: #E9C46A; margin: 0 0 0.5rem 0;">No observations available for this species under the selected survey filters.</h4>
-                <p style="color: #A3B8AC; font-size: 0.88rem; margin: 0 0 0.8rem 0; line-height: 1.6;">
+            <div class="wl-card" style="border-left: 4px solid var(--accent-gold); padding: 1.5rem; text-align: center;">
+                <h4 style="color: var(--accent-gold); margin: 0 0 0.5rem 0;">No observations available for this species under the selected survey filters.</h4>
+                <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0 0 0.8rem 0; line-height: 1.6;">
                     <b>Active Species Filter:</b> {active_filters_str}<br>
                     <b>Matching Camera Records:</b> {matching_count} records located in current sample.
                 </p>
-                <div style="font-size: 0.82rem; color: #74C69D;">
+                <div style="font-size: 0.82rem; color: var(--accent-mint);">
                     💡 Tip: Try selecting highly observed savanna species such as {top_suggestions}.
                 </div>
             </div>
@@ -165,11 +166,22 @@ def render_wildlife_trends_view(df: pd.DataFrame):
                 y="Detections",
                 color="species",
                 markers=True,
-                color_discrete_sequence=["#2ECC71", "#E76F51", "#E9C46A", "#74C69D"]
+                color_discrete_sequence=get_plotly_layout()["colorway"][:4]
             )
-            layout_diel = get_plotly_layout("24-Hour Diel Activity Profile", height=320)
-            layout_diel["xaxis"]["title"] = "Hour of Day (00:00 - 23:00)"
+            layout_diel = get_plotly_layout("24-Hour Diel Activity Profile", height=340)
+            layout_diel["xaxis"]["title"]["text"] = "Hour of Day (00:00 - 23:00)"
+            layout_diel["yaxis"]["title"]["text"] = "Detections"
             layout_diel["xaxis"]["dtick"] = 3
+            layout_diel["margin"] = {"l": 55, "r": 25, "t": 52, "b": 75}
+            layout_diel["legend"] = {
+                "orientation": "h",
+                "yanchor": "top",
+                "y": -0.22,
+                "xanchor": "center",
+                "x": 0.5,
+                "title": {"text": ""},
+                "font": {"color": palette["text_secondary"], "size": 10.5}
+            }
             fig_diel.update_layout(**layout_diel)
             st.plotly_chart(fig_diel, width="stretch")
 
@@ -185,19 +197,20 @@ def render_wildlife_trends_view(df: pd.DataFrame):
                 x="site",
                 y="Events",
                 color="Events",
-                color_continuous_scale=["#1B4D36", "#E63946"]
+                color_continuous_scale=[palette["scale_low"], palette["alert_crimson"]]
             )
-            layout_anth = get_plotly_layout("Human/Cattle Triggers by Camera Site", height=320)
-            layout_anth["xaxis"]["title"] = "Camera Station"
+            layout_anth = get_plotly_layout("Human/Cattle Triggers by Site", height=340)
+            layout_anth["xaxis"]["title"]["text"] = "Camera Station"
+            layout_anth["yaxis"]["title"]["text"] = "Events"
             fig_anth.update_layout(**layout_anth)
             fig_anth.update_coloraxes(showscale=False)
             st.plotly_chart(fig_anth, width="stretch")
         else:
             st.markdown(
                 """
-                <div class="wl-card" style="border-left: 4px solid #52B788;">
-                    <h4 style="color: #52B788; margin: 0 0 0.4rem 0;">Perimeter Containment Normal</h4>
-                    <p style="color: #A3B8AC; font-size: 0.86rem; margin: 0;">
+                <div class="wl-card" style="border-left: 4px solid var(--accent-sage);">
+                    <h4 style="color: var(--accent-sage); margin: 0 0 0.4rem 0;">Perimeter Containment Normal</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 0;">
                         No unauthorized pastoralist cattle incursions detected in the active filter selection.
                     </p>
                 </div>

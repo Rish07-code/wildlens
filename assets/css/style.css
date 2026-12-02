@@ -1,16 +1,27 @@
 /* ==========================================================================
    WILDLENS DESIGN SYSTEM — Scientific Wildlife Conservation Intelligence
-   Visual Palette: Deep Forest Green (#0A110D, #121A15), Muted Sage (#52B788),
-                   Warm Off-White (#F4F7F5), Natural Emerald (#2ECC71)
+   Dual Theme System: Deep Forest Conservation (Dark) & Botanical Field Editorial (Light)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
 
 :root {
     --bg-main: #0A110D;
+    --bg-sidebar: #0E1612;
     --bg-card: #121A15;
     --bg-card-hover: #17241C;
     --bg-card-elevated: #1C2B22;
+    --bg-inset: rgba(14, 22, 18, 0.72);
+    --bg-hero: linear-gradient(135deg, rgba(18, 36, 26, 0.95) 0%, rgba(10, 17, 13, 0.98) 100%);
+    --bg-input: #121A15;
+    --bg-tabs: #0E1612;
+    --bg-button: #15241C;
+    --bg-button-hover: #1C3326;
+    --text-button: #F4F7F5;
+    --bg-callout-info: rgba(18, 36, 26, 0.45);
+    --bg-callout-warning: rgba(233, 196, 106, 0.10);
+    --text-callout-warning: #F8D98C;
+    --border-warning-divider: rgba(233, 196, 106, 0.22);
     --border-subtle: rgba(82, 183, 136, 0.18);
     --border-accent: rgba(46, 204, 113, 0.40);
     --text-primary: #F4F7F5;
@@ -22,13 +33,32 @@
     --accent-gold: #E9C46A;
     --accent-coral: #E76F51;
     --accent-crimson: #E63946;
+    --badge-emerald-bg: rgba(46, 204, 113, 0.15);
+    --badge-emerald-text: #4EBA6F;
+    --badge-emerald-border: rgba(46, 204, 113, 0.35);
+    --badge-serengeti-bg: rgba(233, 196, 106, 0.15);
+    --badge-serengeti-text: #E9C46A;
+    --badge-serengeti-border: rgba(233, 196, 106, 0.35);
+    --badge-live-bg: rgba(82, 183, 136, 0.18);
+    --badge-live-text: #74C69D;
+    --badge-live-border: rgba(82, 183, 136, 0.40);
+    --primary-btn-bg: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+    --primary-btn-hover: linear-gradient(135deg, #38E07F 0%, #2ECC71 100%);
+    --primary-btn-text: #0A140E;
+    --code-bg: rgba(82, 183, 136, 0.12);
+    --code-text: #74C69D;
+    --pre-bg: #0E1612;
+    --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.30);
+    --shadow-metric: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --shadow-hero: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --toggle-off-bg: #26382E;
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
 }
 
 /* Base App overrides */
-html, body, [data-testid="stAppViewContainer"] {
+html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     background-color: var(--bg-main) !important;
     color: var(--text-primary) !important;
@@ -40,12 +70,19 @@ header[data-testid="stHeader"] {
     height: 2.5rem !important;
 }
 
+header[data-testid="stHeader"] button,
+header[data-testid="stHeader"] [data-testid="stToolbar"],
+header[data-testid="stHeader"] [data-testid="stToolbar"] svg,
+header[data-testid="stHeader"] [data-testid="stToolbar"] span {
+    color: var(--text-secondary) !important;
+}
+
 /* Container Spacing & Layout - Eliminates excessive horizontal margins */
 .block-container {
     padding-top: 1.2rem !important;
     padding-bottom: 3rem !important;
-    padding-left: 2.5rem !important;
-    padding-right: 2.5rem !important;
+    padding-left: 1.8rem !important;
+    padding-right: 1.8rem !important;
     max-width: 100% !important;
     margin: 0 !important;
 }
@@ -54,14 +91,48 @@ header[data-testid="stHeader"] {
 [data-testid="stSidebar"] {
     min-width: 290px !important;
     max-width: 320px !important;
-    background-color: #0E1612 !important;
+    background-color: var(--bg-sidebar) !important;
     border-right: 1px solid var(--border-subtle) !important;
     padding-top: 1rem !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background-color: var(--bg-sidebar) !important;
 }
 
 [data-testid="stSidebar"] hr {
     border-color: var(--border-subtle) !important;
     margin: 0.8rem 0 !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="collapsedControl"] button {
+    color: var(--text-primary) !important;
+}
+
+/* Sidebar Appearance Theme Card */
+.wl-theme-panel {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.55rem 0.75rem 0.25rem 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.wl-theme-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.wl-sidebar-section-label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+    font-weight: 700;
 }
 
 /* Typography Hierarchy */
@@ -72,8 +143,34 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
 }
 
-p, label {
+p, label, li {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] td,
+[data-testid="stMarkdownContainer"] th {
+    color: var(--text-primary);
+}
+
+[data-testid="stMarkdownContainer"] hr {
+    border-color: var(--border-subtle) !important;
+}
+
+[data-testid="stMarkdownContainer"] a {
+    color: var(--accent-emerald) !important;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p,
+[data-testid="stImageCaption"] {
+    color: var(--text-muted) !important;
+}
+
+[data-testid="stLatex"],
+[data-testid="stLatex"] .katex {
+    color: var(--text-primary) !important;
 }
 
 span:not([data-testid="stIconMaterial"]):not([class*="material-symbols"]):not([class*="icon"]):not([data-testid*="Icon"]) {
@@ -91,6 +188,151 @@ span:not([data-testid="stIconMaterial"]):not([class*="material-symbols"]):not([c
     display: inline-block !important;
 }
 
+/* Widget Labels, Radio, Toggle, Checkbox */
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label,
+[data-testid="stRadio"] label p,
+[data-testid="stCheckbox"] label p,
+[data-testid="stToggle"] label p {
+    color: var(--text-primary) !important;
+}
+
+/* Selectbox, Multiselect, Text Input (Supports both BaseWeb and Streamlit 1.67 react-aria widgets) */
+[data-baseweb="select"],
+[data-baseweb="select"] > div,
+[data-baseweb="select"] > div > div,
+[data-baseweb="input"],
+[data-baseweb="input"] > div,
+[data-baseweb="base-input"],
+[data-baseweb="base-input"] > div,
+[data-testid="stTextInputRootElement"],
+[data-testid="stTextInputRootElement"] > div,
+[data-testid="stSelectbox"] > div:not([data-testid="stWidgetLabel"]),
+[data-testid="stSelectbox"] > div:not([data-testid="stWidgetLabel"]) > div,
+[data-testid="stMultiSelect"] > div:not([data-testid="stWidgetLabel"]),
+[data-testid="stMultiSelect"] > div:not([data-testid="stWidgetLabel"]) > div {
+    background-color: var(--bg-input) !important;
+    border-color: var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-baseweb="select"] span,
+[data-baseweb="select"] input,
+[data-baseweb="select"] svg,
+[data-baseweb="input"] input,
+[data-baseweb="base-input"] input,
+[data-testid="stTextInputField"],
+[data-testid="stSelectbox"] input,
+[data-testid="stSelectbox"] span,
+[data-testid="stSelectbox"] svg,
+[data-testid="stMultiSelect"] input,
+[data-testid="stMultiSelect"] svg {
+    color: var(--text-primary) !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    caret-color: var(--text-primary) !important;
+}
+
+[data-baseweb="input"] input::placeholder,
+[data-baseweb="base-input"] input::placeholder,
+[data-testid="stTextInputField"]::placeholder,
+[data-testid="stSelectbox"] input::placeholder,
+[data-testid="stMultiSelect"] input::placeholder {
+    color: var(--text-muted) !important;
+    -webkit-text-fill-color: var(--text-muted) !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSelectbox"] button,
+[data-testid="stMultiSelect"] button,
+[data-testid="stTextInputRootElement"] button {
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-secondary) !important;
+}
+
+[data-testid="stPlotlyChart"] .xtitle,
+[data-testid="stPlotlyChart"] .ytitle {
+    fill: var(--text-secondary) !important;
+}
+
+/* Multiselect Selected Tags */
+[data-testid="stMultiSelectTagsContainer"] {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+[data-baseweb="tag"],
+[data-baseweb="select"] [data-baseweb="tag"],
+[data-testid="stMultiSelectTagsContainer"] > span {
+    background-color: var(--badge-emerald-bg) !important;
+    border: 1px solid var(--badge-emerald-border) !important;
+    color: var(--badge-emerald-text) !important;
+}
+
+[data-baseweb="tag"] span,
+[data-baseweb="tag"] svg,
+[data-baseweb="select"] [data-baseweb="tag"] span,
+[data-baseweb="select"] [data-baseweb="tag"] svg,
+[data-testid="stMultiSelectTagsContainer"] > span *,
+[data-testid="stMultiSelectTagsContainer"] > span svg {
+    color: var(--badge-emerald-text) !important;
+    -webkit-text-fill-color: var(--badge-emerald-text) !important;
+    fill: var(--badge-emerald-text) !important;
+}
+
+/* Dropdown Popovers & Tooltips (Rendered in body portal) */
+div[data-baseweb="popover"] > div,
+ul[data-baseweb="menu"],
+ul[role="listbox"],
+[data-testid="stSelectboxVirtualDropdown"],
+[data-testid="stSelectboxVirtualDropdown"] > div,
+[data-testid="stMultiSelectDropdown"],
+[data-testid="stMultiSelectDropdown"] > div {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+li[role="option"],
+li[role="option"] *,
+[data-testid="stSelectboxVirtualDropdown"] [role="option"],
+[data-testid="stSelectboxVirtualDropdown"] [role="option"] *,
+[data-testid="stMultiSelectDropdown"] [role="option"],
+[data-testid="stMultiSelectDropdown"] [role="option"] * {
+    color: var(--text-primary) !important;
+    background-color: transparent !important;
+}
+
+li[role="option"]:hover,
+li[role="option"][aria-selected="true"],
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"],
+[data-testid="stMultiSelectDropdown"] [role="option"]:hover,
+[data-testid="stMultiSelectDropdown"] [role="option"][aria-selected="true"] {
+    background-color: var(--bg-card-elevated) !important;
+}
+
+div[data-baseweb="tooltip"] > div,
+[role="tooltip"] {
+    background-color: var(--bg-card-elevated) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+/* Expanders */
+[data-testid="stExpander"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary p,
+[data-testid="stExpander"] summary svg {
+    color: var(--text-primary) !important;
+}
+
 /* File Uploader Clean Spacing & Layout - Eliminates Control Overlap */
 [data-testid="stFileUploader"] {
     background: var(--bg-card);
@@ -106,26 +348,56 @@ span:not([data-testid="stIconMaterial"]):not([class*="material-symbols"]):not([c
 
 [data-testid="stFileUploaderDropzone"] {
     padding: 1.2rem !important;
-    background: transparent !important;
+    background: var(--bg-inset) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
 }
 
+[data-testid="stFileUploaderDropzoneInstructions"] span,
+[data-testid="stFileUploaderDropzoneInstructions"] small,
+[data-testid="stFileUploader"] section small,
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFileName"] {
+    color: var(--text-secondary) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+    background: var(--bg-button) !important;
+    color: var(--text-button) !important;
+    border: 1px solid var(--border-accent) !important;
+}
+
+/* Inline Code & Code Blocks */
 code {
     font-family: 'JetBrains Mono', monospace !important;
-    background: rgba(82, 183, 136, 0.12) !important;
-    color: #74C69D !important;
+    background: var(--code-bg) !important;
+    color: var(--code-text) !important;
     padding: 2px 6px !important;
     border-radius: 4px !important;
     font-size: 0.84em !important;
 }
 
+[data-testid="stCode"],
+[data-testid="stCode"] pre {
+    background-color: var(--pre-bg) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+[data-testid="stCode"] code {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    padding: 0 !important;
+}
+
 /* Hero Banner - Professional, Subtle, Restrained */
 .wl-hero-banner {
-    background: linear-gradient(135deg, rgba(18, 36, 26, 0.95) 0%, rgba(10, 17, 13, 0.98) 100%);
+    background: var(--bg-hero);
     border: 1px solid var(--border-accent);
     border-radius: var(--radius-md);
     padding: 1.5rem 1.8rem;
     margin-bottom: 1.5rem;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    box-shadow: var(--shadow-hero);
 }
 
 .wl-badge-pill {
@@ -142,21 +414,21 @@ code {
 }
 
 .wl-badge-emerald {
-    background: rgba(46, 204, 113, 0.15);
-    color: #4EBA6F;
-    border: 1px solid rgba(46, 204, 113, 0.35);
+    background: var(--badge-emerald-bg);
+    color: var(--badge-emerald-text);
+    border: 1px solid var(--badge-emerald-border);
 }
 
 .wl-badge-serengeti {
-    background: rgba(233, 196, 106, 0.15);
-    color: #E9C46A;
-    border: 1px solid rgba(233, 196, 106, 0.35);
+    background: var(--badge-serengeti-bg);
+    color: var(--badge-serengeti-text);
+    border: 1px solid var(--badge-serengeti-border);
 }
 
 .wl-badge-live {
-    background: rgba(82, 183, 136, 0.18);
-    color: #74C69D;
-    border: 1px solid rgba(82, 183, 136, 0.40);
+    background: var(--badge-live-bg);
+    color: var(--badge-live-text);
+    border: 1px solid var(--badge-live-border);
 }
 
 /* Unified Card Component */
@@ -166,13 +438,19 @@ code {
     border-radius: var(--radius-md);
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.1rem;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
 .wl-card:hover {
     border-color: var(--border-accent);
     transform: translateY(-1px);
+}
+
+.wl-card h4 {
+    font-size: 1.05rem !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
 }
 
 .wl-card-title {
@@ -219,7 +497,7 @@ code {
     border: 1px solid var(--border-subtle) !important;
     border-radius: var(--radius-md) !important;
     padding: 0.95rem 1.15rem !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+    box-shadow: var(--shadow-metric) !important;
 }
 
 [data-testid="stMetricLabel"] {
@@ -236,11 +514,19 @@ code {
     font-size: 1.65rem !important;
 }
 
-/* Buttons */
-.stButton>button {
-    background: #15241C !important;
-    color: #F4F7F5 !important;
-    border: 1px solid rgba(82, 183, 136, 0.35) !important;
+[data-testid="stMetricDelta"] {
+    font-weight: 600 !important;
+}
+
+/* Buttons & Download Buttons (uses descendant combinator to support tooltip-wrapped buttons) */
+.stButton button,
+.stDownloadButton button,
+button[data-testid="stBaseButton-secondary"],
+button[data-testid="stBaseButton-secondaryFormSubmit"] {
+    background: var(--bg-button) !important;
+    background-color: var(--bg-button) !important;
+    color: var(--text-button) !important;
+    border: 1px solid var(--border-accent) !important;
     border-radius: var(--radius-sm) !important;
     font-weight: 600 !important;
     font-size: 0.88rem !important;
@@ -248,28 +534,53 @@ code {
     transition: all 0.2s ease !important;
 }
 
-.stButton>button:hover {
-    background: #1C3326 !important;
+.stButton button p,
+.stDownloadButton button p,
+button[data-testid="stBaseButton-secondary"] p {
+    color: var(--text-button) !important;
+}
+
+.stButton button:hover:not(:disabled),
+.stDownloadButton button:hover:not(:disabled),
+button[data-testid="stBaseButton-secondary"]:hover:not(:disabled) {
+    background: var(--bg-button-hover) !important;
+    background-color: var(--bg-button-hover) !important;
     border-color: var(--accent-emerald) !important;
-    color: #FFFFFF !important;
+    color: var(--text-primary) !important;
     transform: translateY(-1px);
 }
 
-button[kind="primary"] {
-    background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%) !important;
-    color: #0A140E !important;
+.stButton button:disabled,
+.stDownloadButton button:disabled,
+button[data-testid="stBaseButton-secondary"]:disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+}
+
+button[kind="primary"],
+button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background: var(--primary-btn-bg) !important;
+    color: var(--primary-btn-text) !important;
     border: none !important;
     font-weight: 700 !important;
 }
 
-button[kind="primary"]:hover {
-    background: linear-gradient(135deg, #38E07F 0%, #2ECC71 100%) !important;
+button[kind="primary"] p,
+button[data-testid="stBaseButton-primary"] p {
+    color: var(--primary-btn-text) !important;
+}
+
+button[kind="primary"]:hover:not(:disabled),
+button[data-testid="stBaseButton-primary"]:hover:not(:disabled) {
+    background: var(--primary-btn-hover) !important;
+    color: var(--primary-btn-text) !important;
 }
 
 /* Tabs */
 .stTabs [data-baseweb="tab-list"] {
     gap: 6px;
-    background-color: #0E1612;
+    background-color: var(--bg-tabs);
     padding: 5px;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-subtle);
@@ -291,7 +602,7 @@ button[kind="primary"]:hover {
 
 /* Callouts / Scientific Disclaimers */
 .wl-callout-info {
-    background: rgba(18, 36, 26, 0.45);
+    background: var(--bg-callout-info);
     border-left: 4px solid var(--accent-emerald);
     padding: 0.85rem 1.15rem;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -302,12 +613,12 @@ button[kind="primary"]:hover {
 }
 
 .wl-callout-warning {
-    background: rgba(233, 196, 106, 0.10);
+    background: var(--bg-callout-warning);
     border-left: 4px solid var(--accent-gold);
     padding: 0.85rem 1.15rem;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     margin: 0.8rem 0;
-    color: #F8D98C;
+    color: var(--text-callout-warning);
     font-size: 0.88rem;
     line-height: 1.6;
 }
